@@ -1,0 +1,712 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{framed}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\geometry{margin=2.5cm}
+
+\definecolor{linkcolor}{HTML}{0F4F9E}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=linkcolor,
+  citecolor=linkcolor,
+  urlcolor=linkcolor,
+  pdfauthor={Adrien Portier},
+  pdftitle={Nonexistence of Closed-Form Formulas for Pickands and Piterbarg Constants}
+}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\PP}{\mathrm{P}}
+\newcommand{\EE}{\mathrm{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\DA}{\mathcal{DA}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\Ran}{\mathbb{R}_{\mathrm{an}}}
+\newcommand{\Ranexp}{\mathbb{R}_{\mathrm{an},\exp}}
+\newcommand{\Rans}{\mathbb{R}_{\mathrm{an}^*,\exp}}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\ind}[1]{\mathbf{1}_{\{#1\}}}
+\providecommand{\oointerval}[2]{\mathopen{]}#1,#2\mathclose{[}}
+\providecommand{\ocinterval}[2]{\mathopen{]}#1,#2\mathclose{]}}
+\providecommand{\cointerval}[2]{\mathopen{[}#1,#2\mathclose{[}}
+
+\newenvironment{mainresult}
+  {\def\FrameCommand{{\color{black!60}\vrule width 1.2pt}\hspace{9pt}}%
+   \MakeFramed{\advance\hsize-\width\FrameRestore}}
+  {\endMakeFramed}
+
+\setlength{\emergencystretch}{2em}
+
+\title{Nonexistence of Closed-Form Formulas for\\ Pickands and Piterbarg Constants}
+\author{Adrien Portier\thanks{Email: \href{mailto:portier.adrien@outlook.com}{portier.adrien@outlook.com}.}}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Pickands and Piterbarg constants govern the high-level excursion probabilities of stationary and non-stationary Gaussian processes. Exact closed-form formulas are known only in the Brownian ($\alpha = 1$) and quadratic ($\alpha = 2$) cases, and it has long been suspected that no closed form exists in general. We establish the first class-wide nonexistence theorems for these constants across both differential-algebraic and o-minimal classes of closed forms. For the discrete Pickands constant $\delta \mapsto \cH_\alpha^\delta$, we prove an almost complete dichotomy: at $\alpha = 2$, $\cH_2^\delta = \frac{1}{\delta}\operatorname{erf}(\frac{\delta}{2})$ is D-finite yet not definable in $\Rans$; at $\alpha = 1$, $\delta \mapsto \cH_1^\delta$ is differentially transcendental ($\notin \DA(I)$) on every open interval $I \subset \oointerval{0}{\infty}$; for every rational $\alpha \in \oointerval{0}{2}\cap\Q$ (including $\alpha = 1/2$ and $\alpha = 3/2$) and every irrational $\alpha \in \oointerval{0}{2}$ outside an at most countable exceptional set, $\delta \mapsto \cH_\alpha^\delta$ is differentially transcendental on every half-line $\oointerval{M}{\infty}$---hence satisfies no algebraic differential equation of any order and lies outside the explicit class of special functions built from algebraic operations, first-order differential equations, linear differential equations, and $\Phi, \Phi^{-1}$. Moreover, $\delta \mapsto \cH_\alpha^\delta$ is never definable in $\Rans$ on $\oointerval{M}{\infty}$ for any $\alpha \in \ocinterval{0}{2}$, and never D-finite for any irrational $\alpha \in \oointerval{0}{2}$. Analogous differential transcendence and non-definability theorems are proved for the discrete Piterbarg constants $\cP_\alpha^{b,\delta}$ (contrasting with the local analyticity at $b = \infty$ of the continuous constant $b \mapsto \cP_\alpha^{b,\R}$). Finally, as a function of the roughness index $\alpha$, neither $\alpha \mapsto \cH_\alpha$ nor $\alpha \mapsto \cH_\alpha^\delta$ is D-finite or satisfies any first-order algebraic differential equation on $\oointerval{0}{\alpha_0}$, and the finite-horizon constant $T \mapsto \cH_\alpha(T)$ is not D-finite on $\oointerval{M}{\infty}$ for any irrational $\alpha \in \oointerval{0}{2}$.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Pickands constant, discrete Pickands constant, Piterbarg constant, differential transcendence, algebraic differential equation, D-finite function, o-minimal structure, fractional Brownian motion.
+
+\noindent\textbf{MSC 2020.} 60G15; 60G70; 12H05; 03C64; 34M35.
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Pickands and Piterbarg constants and their probabilistic meaning}\label{subsec:defs}
+
+Let $(B_\alpha(t))_{t \in \R}$ be a two-sided standard fractional Brownian motion with index $\alpha \in \ocinterval{0}{2}$ (Hurst parameter $H = \alpha/2$), defined as a centered continuous Gaussian process with $B_\alpha(0) = 0$ and covariance
+\begin{equation}\label{eq:fbm-cov}
+\Cov\bigl(B_\alpha(s), B_\alpha(t)\bigr) = \frac{1}{2}\bigl(|s|^\alpha + |t|^\alpha - |t - s|^\alpha\bigr), \qquad s, t \in \R.
+\end{equation}
+Set $X_\alpha(t) \triangleq \sqrt{2}\,B_\alpha(t) - |t|^\alpha$ and $X_{\alpha, 1+b}(t) \triangleq \sqrt{2}\,B_\alpha(t) - (1 + b)|t|^\alpha$ ($b > 0$). We study the five classical families of extreme-value constants \cite{Pickands1969a, Pickands1969b, Piterbarg1996, BisewskiJasnovidov2025}:
+\begin{align}
+\cH_\alpha(T) &\triangleq \EE\Bigl[\sup_{t \in [0, T]} e^{X_\alpha(t)}\Bigr], &
+\cH_\alpha &\triangleq \lim_{T \to \infty} \frac{\cH_\alpha(T)}{T}, \label{eq:def-H} \\
+\cH_\alpha^\delta &\triangleq \lim_{T \to \infty} \frac{1}{T}\,\EE\Bigl[\sup_{t \in [0, T]\cap\delta\Z} e^{X_\alpha(t)}\Bigr], &
+\cP_\alpha^{b,\R} &\triangleq \EE\Bigl[\sup_{t \in \R} e^{X_{\alpha, 1+b}(t)}\Bigr], \label{eq:def-Hd-P} \\
+\cP_\alpha^b &\triangleq \EE\Bigl[\sup_{t \ge 0} e^{X_{\alpha, 1+b}(t)}\Bigr], &
+\cP_\alpha^{b,\delta} &\triangleq \EE\Bigl[\sup_{k \in \Z_{\ge 0}} e^{X_{\alpha, 1+b}(k\delta)}\Bigr], \label{eq:def-Pd}
+\end{align}
+for $T > 0$, $\delta > 0$, and $b > 0$.
+
+Each constant is the exact leading coefficient of a fundamental Gaussian tail probability:
+\begin{itemize}[leftmargin=2em]
+\item For a centered stationary Gaussian process $(G(t))_{t \ge 0}$ with correlation $r(t) = 1 - |t|^\alpha + o(|t|^\alpha)$ as $t \to 0$, Pickands' theorem \cite{Pickands1969a, Pickands1969b} gives $\PP(\sup_{t \in [0, T]} G(t) > u) \sim \cH_\alpha\,T\,u^{2/\alpha}\bar{\Phi}(u)$ as $u \to \infty$. When $G$ is monitored on a discrete grid of step $\Delta_u = \delta u^{-2/\alpha}$, the exact asymptotic becomes
+\begin{equation}\label{eq:tail-disc}
+\PP\Bigl(\max_{k \in \Z \cap [0, T/\Delta_u]} G(k\Delta_u) > u\Bigr) \sim \cH_\alpha^\delta\, T\, u^{2/\alpha}\,\bar{\Phi}(u) \qquad (u \to \infty),
+\end{equation}
+where $\bar{\Phi} = 1 - \Phi$ is the standard normal tail \cite{Piterbarg1996, BisewskiJasnovidov2025}. For Brownian motion ($\alpha = 1$), $\delta \cH_1^\delta = \EE[(1 - \sup_{n \ge 1} e^{S_n})_+]$ for a Gaussian random walk $S_n = \sum_{i=1}^n \xi_i$ with $\xi_i \sim \mathcal{N}(-\delta, 2\delta)$, governing discrete-time barrier monitoring and ruin overshoots.
+\item Similarly, $\cP_\alpha^{b,\R}$ and $\cP_\alpha^b$ give the exact prefactors $\PP(\sup_{[A, B]} G(t) > u) \sim \cP_\alpha^{b,\R}\bar{\Phi}(u)$ (or $\cP_\alpha^b\bar{\Phi}(u)$) for non-stationary Gaussian processes whose variance peaks at a single point with decay $1 - b|t - t_0|^\alpha$ \cite{Piterbarg1996}, while $\cP_\alpha^{b,\delta}$ is the exponential moment of the all-time maximum of a discrete-time drifted fractional Brownian motion (and, at $\alpha = 1$, the Laplace transform of a Gaussian Lindley queueing workload).
+\end{itemize}
+
+Closed-form evaluations are known only at $\alpha = 1$ and $\alpha = 2$: $\cH_1 = 1$, $\cH_2 = 1/\sqrt{\pi}$, $\cH_2(T) = 1 + T/\sqrt{\pi}$, $\cH_1(T) = (T + 2)\Phi(\sqrt{T/2}) + \sqrt{2T/\pi}\,e^{-T/4}$, $\cH_2^\delta = \frac{1}{\delta}\operatorname{erf}(\frac{\delta}{2})$, $\cP_1^b = 1 + \frac{1}{b}$, $\cP_1^{b,\R} = 1 + \frac{2}{b} - \frac{1}{2b+1}$, $\cP_2^{b,\R} = \sqrt{1 + \frac{1}{b}}$, and $\cP_2^b = \frac{1}{2}(1 + \sqrt{1 + \frac{1}{b}})$ (see \cite{Piterbarg1996, BisewskiJasnovidov2025, PortierLog2026}). By contrast, no closed-form expression has ever been found for any other index $\alpha$. The conjectured formula $\cH_\alpha = 1/\Gamma(1/\alpha)$ was refuted for small $\alpha$ by Harper \cite{Harper2017} and near $\alpha = 2$ in \cite{PortierLog2026, PortierBounds2026}, but refuting a single candidate formula leaves open whether a more elaborate formula built from standard special functions could exist. The purpose of this paper is to prove the first class-wide nonexistence theorems for Pickands and Piterbarg constants.
+
+\subsection{Classes of closed-form functions}\label{subsec:classes}
+
+Following the framework of \cite{PortierIV2026, PortierSpread2026, PortierStable2026}, we consider two complementary hierarchies of closed-form functions on an open interval $I \subset \R$:
+
+\begin{definition}[Differential-algebraic hierarchy]\label{def:da}
+Let $f \in C^\infty(I)$ be a real-valued function on a nonempty open interval $I \subset \R$.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em]
+\item $f$ is \emph{D-finite} (or holonomic) on $I$ if it satisfies a nontrivial linear differential equation $\sum_{j=0}^m a_j(x) f^{(j)}(x) = 0$ with polynomials $a_j \in \C[x]$ not all zero.
+\item $f$ satisfies a \emph{first-order algebraic differential equation} (order-1 ADE) on $I$ if $P(x, f(x), f'(x)) = 0$ on $I$ for some nonzero polynomial $P \in \C[X, Y_0, Y_1]$.
+\item $f$ is \emph{explicit} ($f \in \cE(I)$) as in \cite[Definition~1]{PortierIV2026} if it is built from $x$ and constants in finitely many steps via algebraic operations, first-order ADEs, linear ODEs of arbitrary order with already-obtained coefficients, and composition with $\Phi$ or $\Phi^{-1}$.
+\item $f$ is \emph{differentially algebraic} ($f \in \DA(I)$) if there exist $m \ge 0$ and a nonzero polynomial $P \in \C[X, Y_0, \dots, Y_m]$ such that $P(x, f(x), f'(x), \dots, f^{(m)}(x)) = 0$ for all $x \in I$. Otherwise, $f$ is \emph{differentially transcendental} (or hypertranscendental \cite{Rubel1989}) on $I$.
+\end{enumerate}
+\end{definition}
+
+Every step of $\cE(I)$ preserves differential algebraicity, so we have the strict inclusions
+\[
+\text{elementary} \;\subset\; \text{Liouvillian} \;\subset\; \cE(I) \;\subset\; \DA(I), \qquad
+\text{D-finite} \;\subset\; \cE(I) \;\subset\; \DA(I).
+\]
+Proving $f \notin \DA(I)$ therefore rules out \emph{all} of these classes simultaneously.
+
+\begin{definition}[O-minimal hierarchy]\label{def:omin}
+A function $f \colon I \to \R$ is \emph{definable in $\Ranexp$} \cite{DMM1994, DMM1997} if its graph is definable in the expansion of $(\R, +, \cdot)$ by $\exp$ and all restricted analytic functions (functions analytic on a neighborhood of $[-1, 1]^n$, extended by $0$ outside). It is \emph{definable in $\Rans$} \cite{DriesSpeissegger1998, RSS2024} if its graph is definable in the strictly larger o-minimal structure generated by $\exp$ and all convergent generalized power series (which contains, for instance, $\zeta$ on $\oointerval{2}{\infty}$).
+\end{definition}
+
+The two hierarchies are orthogonal: $\DA(I)$ contains oscillating functions such as $\sin x$ and functions with divergent asymptotic expansions at $\infty$ such as $\bar{\Phi}(x)$, whereas $\Ranexp$ and $\Rans$ contain hypertranscendental functions such as $\Gamma$ on bounded intervals and $\zeta$ on $\oointerval{2}{\infty}$. Excluding \emph{both} $\DA(I)$ and $\Rans$ therefore rules out all differential special functions and all convergent-series/exponential expressions alike.
+
+\subsection{Main results}\label{subsec:main}
+
+Let $\mathcal{E}_{\mathrm{exc}} \subset \oointerval{0}{2}\setminus\Q$ denote the set of irrational numbers $\alpha \in \oointerval{0}{2}$ for which there exists $N \ge 1$ such that for every prime $p > N$, $p^\alpha$ is algebraic over $\Q(q^\alpha : q \text{ prime},\, q < p)$. For any finite set of primes $q_1 < \dots < q_r < p$ and any nonzero polynomial $R \in \Q[X_1, \dots, X_r, Y]$, the map $z \mapsto R(q_1^z, \dots, q_r^z, p^z)$ is a nonzero finite Dirichlet polynomial (distinct monomials correspond to distinct integers by unique prime factorization), hence an entire function with at most countably many real zeros. Thus $\mathcal{E}_{\mathrm{exc}}$ is \emph{at most countable} (and empty under Schanuel's conjecture, or even under the weaker conjecture that $\Q(\{p^\alpha : p \text{ prime}\})$ is never finitely generated over $\Q$ for irrational $\alpha$).
+
+\begin{mainresult}
+\begin{theorem}[Discrete Pickands constants $\delta \mapsto \cH_\alpha^\delta$]\label{thm:H-delta}
+Let $\alpha \in \ocinterval{0}{2}$.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em]
+\item \textup{($\alpha = 2$.)} $\cH_2^\delta = \frac{1}{\delta}\operatorname{erf}(\frac{\delta}{2})$ is D-finite (hence in $\cE \subset \DA$) on $\oointerval{0}{\infty}$, but not definable in $\Rans$ on any half-line $\oointerval{M}{\infty}$.
+\item \textup{($\alpha = 1$.)} The function $\delta \mapsto \cH_1^\delta$ is differentially transcendental on \emph{every} nonempty open interval $I \subset \oointerval{0}{\infty}$ ($\notin \DA(I)$, hence $\notin \cE(I)$), and not definable in $\Rans$ on $\oointerval{M}{\infty}$.
+\item \textup{(Rational $\alpha \in \oointerval{0}{2}\cap\Q\setminus\{1\}$ and almost all irrational $\alpha$.)} For every rational $\alpha \in \oointerval{0}{2}\cap\Q$ (in particular $\alpha = \frac{1}{2}$ and $\alpha = \frac{3}{2}$) and every irrational $\alpha \in \oointerval{0}{2}\setminus\mathcal{E}_{\mathrm{exc}}$, the function $\delta \mapsto \cH_\alpha^\delta$ is differentially transcendental on every half-line $\oointerval{M}{\infty}$ ($\notin \DA(\oointerval{M}{\infty})$, hence $\notin \cE(\oointerval{M}{\infty})$).
+\item \textup{(All $\alpha \in \ocinterval{0}{2}$ without exception.)} For every $\alpha \in \ocinterval{0}{2}$, $\delta \mapsto \cH_\alpha^\delta$ is not definable in $\Rans$ on $\oointerval{M}{\infty}$. For every irrational $\alpha \in \oointerval{0}{2}\setminus\Q$ without exception, $\delta \mapsto \cH_\alpha^\delta$ is not D-finite on $\oointerval{M}{\infty}$.
+\end{enumerate}
+\end{theorem}
+\end{mainresult}
+
+\begin{mainresult}
+\begin{theorem}[Discrete and continuous Piterbarg constants]\label{thm:Piterbarg}
+Let $\alpha \in \ocinterval{0}{2}$ and $b > 0$.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em]
+\item \textup{(Discrete in $\delta$, $\alpha \in \oointerval{0}{1}$.)} For every real $b > 0$, every rational $\alpha \in \oointerval{0}{1}\cap\Q$, and every irrational $\alpha \in \oointerval{0}{1}$ outside an at most countable exceptional set $\mathcal{E}_{\mathrm{exc}}(b)$, the function $\delta \mapsto \cP_\alpha^{b,\delta}$ is differentially transcendental on every half-line $\oointerval{M}{\infty}$.
+\item \textup{(Discrete in $\delta$, $\alpha = 1,\, b = 1$.)} The function $\delta \mapsto \cP_1^{1,\delta}$ is differentially transcendental on every nonempty open interval $I \subset \oointerval{0}{\infty}$.
+\item \textup{(O-minimal contrast in $b$.)} For every $\alpha \in \ocinterval{0}{2}$ and every fixed $\delta > 0$, $b \mapsto \cP_\alpha^{b,\delta}$ is not definable in $\Rans$ on any half-line $\oointerval{M}{\infty}$ (nor is $\delta \mapsto \cP_\alpha^{b,\delta}$ when $b > 1$). By contrast, for every $\alpha \in \ocinterval{0}{2}$ and every $b_0 > 0$, the continuous Piterbarg constants $b \mapsto \cP_\alpha^{b,\R}$ and $b \mapsto \cP_\alpha^b$ are analytic at $\infty$, hence definable in $\Ran$ (and in $\Rans$) on $\cointerval{b_0}{\infty}$.
+\end{enumerate}
+\end{theorem}
+\end{mainresult}
+
+\begin{mainresult}
+\begin{theorem}[Roughness index $\alpha$ and continuous horizon $T$]\label{thm:alpha-T}
+\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em]
+\item \textup{(Parameter $\alpha$.)} On any interval $\oointerval{0}{\alpha_0}$ ($\alpha_0 \in \ocinterval{0}{2}$), neither $\alpha \mapsto \cH_\alpha$ nor $\alpha \mapsto \cH_\alpha^\delta$ (for any fixed $\delta > 0$) is D-finite, and neither satisfies any first-order algebraic differential equation $P(\alpha, y, y') = 0$ ($P \in \C[X, Y_0, Y_1]\setminus\{0\}$).
+\item \textup{(Finite horizon $T$.)} At $\alpha = 2$, $\cH_2(T) = 1 + T/\sqrt{\pi}$ is affine. At $\alpha = 1$, $T \mapsto \cH_1(T)$ is D-finite on $\oointerval{0}{\infty}$ yet not definable in $\Rans$ on $\oointerval{M}{\infty}$. For every irrational $\alpha \in \oointerval{0}{2}\setminus\Q$, $T \mapsto \cH_\alpha(T)$ is not D-finite on any half-line $\oointerval{M}{\infty}$.
+\end{enumerate}
+\end{theorem}
+\end{mainresult}
+
+Table~\ref{tab:summary} summarizes the resulting classification alongside the classical closed-form cases.
+
+\begin{table}[!ht]
+\centering\footnotesize
+\caption{Classification of Pickands and Piterbarg constants across closed-form classes. ``No'' means nonmembership on $\oointerval{M}{\infty}$ (or on every open $I \subset \oointerval{0}{\infty}$ where indicated, or on $\oointerval{0}{\alpha_0}$ for $\alpha$).}
+\label{tab:summary}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Function & D-finite & Order-1 ADE & $\cE \subset \DA$ & $\Ranexp, \Rans$ \\
+\midrule
+$\delta \mapsto \cH_2^\delta = \frac{1}{\delta}\operatorname{erf}(\frac{\delta}{2})$ & Yes & Yes & Yes & No \\
+$\delta \mapsto \cH_1^\delta$ & No & No & No (all $I$) & No \\
+$\delta \mapsto \cH_\alpha^\delta$, $\alpha \in \oointerval{0}{2}\cap\Q\setminus\{1\}$ & No & No & No & No \\
+$\delta \mapsto \cH_\alpha^\delta$, $\alpha \in \oointerval{0}{2}\setminus\Q$ & No (all $\alpha$) & No ($\notin \mathcal{E}_{\mathrm{exc}}$) & No ($\notin \mathcal{E}_{\mathrm{exc}}$) & No (all $\alpha$) \\
+$\delta \mapsto \cP_\alpha^{b,\delta}$ ($\alpha\in\oointerval{0}{1}\cap\Q$ or $\alpha=b=1$) & No & No & No & No ($b > 1$) \\
+$b \mapsto \cP_\alpha^{b,\delta}$ ($\delta > 0$, all $\alpha \in \ocinterval{0}{2}$) & Open & Open & Open & No \\
+$b \mapsto \cP_\alpha^{b,\R},\,\cP_\alpha^b$ ($\alpha = 1, 2$ / general $\alpha$) & Yes / Open & Yes / Open & Yes / Open & Yes on $[b_0,\infty[$ \\
+$\alpha \mapsto \cH_\alpha,\,\cH_\alpha^\delta$ on $\oointerval{0}{\alpha_0}$ & No & No & Open (ord.\ $\ge 2$) & Open \\
+$T \mapsto \cH_\alpha(T)$ ($\alpha = 2$ / $1$ / $\notin \Q$) & Yes / Yes / No & Yes / Open / Open & Yes / Yes / Open & Yes / No / Open \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Consequences for classical Gaussian probabilities}\label{subsec:consequences}
+
+From a probabilistic standpoint, Theorems~\ref{thm:H-delta}--\ref{thm:alpha-T} clarify exactly where closed-form extreme-value formulas can and cannot exist:
+\begin{enumerate}[label=\textup{(\arabic*)}, leftmargin=2em]
+\item \emph{Discrete-time Brownian and fractional Brownian monitoring.} Even for standard Brownian motion ($\alpha = 1$), where the continuous Pickands constant $\cH_1 = 1$ and finite-horizon expectation $\cH_1(T)$ are elementary/D-finite, passing to discrete monitoring \eqref{eq:tail-disc} destroys all differential algebraicity: the monitoring factor $\delta \mapsto \cH_1^\delta$ satisfies no ADE on any interval, ruling out any exact closed-form continuity correction in terms of standard special functions. The same hypertranscendence holds for fractional Brownian motion at every rational Hurst index $H = \alpha/2 \in \oointerval{0}{1}\cap\Q$ (such as $H = \frac{1}{4}$ or $H = \frac{3}{4}$) and almost every irrational $H$. Only the degenerate rank-one quadratic boundary $\alpha = 2$ yields an explicit formula $\cH_2^\delta = \frac{1}{\delta}\operatorname{erf}(\frac{\delta}{2})$.
+\item \emph{Discrete-time Gaussian queues versus continuous-time excursions.} At $\alpha = 1$, $\cP_1^{b,\delta}$ is the moment generating function at unit argument of the stationary waiting time of a discrete-time Gaussian Lindley queue; Theorem~\ref{thm:Piterbarg} proves it is hypertranscendental in the step $\delta$ (at $b = 1$, and for all $b > 0$ when $\alpha \in \oointerval{0}{1}\cap\Q$) and fails $\Rans$ as a function of the drift $b$. In continuous time, by contrast, the Piterbarg excursion prefactor $b \mapsto \cP_\alpha^{b,\R}$ is analytic at $b = \infty$ ($\in \Ran$ on $[b_0, \infty[$) for every $\alpha \in \ocinterval{0}{2}$.
+\item \emph{No simple closed-form interpolation across roughness $\alpha$.} Theorem~\ref{thm:alpha-T}(i) upgrades the refutation of the single formula $1/\Gamma(1/\alpha)$ \cite{Harper2017, PortierLog2026} into a class-wide obstruction: no D-finite special function and no solution of any first-order ADE can represent $\alpha \mapsto \cH_\alpha$ (or $\alpha \mapsto \cH_\alpha^\delta$) near $\alpha = 0$.
+\end{enumerate}
+
+\section{General Analytic and Differential-Algebraic Criteria}\label{sec:criteria}
+
+We collect three self-contained lemmas used repeatedly in Sections~\ref{sec:H-delta}--\ref{sec:alpha-T}.
+
+\begin{lemma}[Divergent asymptotic series exclude $\Rans$]\label{lem:rss}
+Let $g \colon \oointerval{M}{\infty} \to \R$ admit an asymptotic expansion $g(x) \sim \sum_{n=0}^\infty a_n x^{-n}$ as $x \to +\infty$ whose coefficients grow faster than any geometric sequence ($\limsup_{n \to \infty} |a_n|^{1/n} = \infty$). Then $g$ is not definable in $\Rans$ (and hence not in $\Ranexp$) on $\oointerval{M}{\infty}$.
+\end{lemma}
+
+\begin{proof}
+This is \cite[Proposition~6.1]{PortierStable2026}, derived directly from \cite[Section~4 and Lemma~5.2(2)]{RSS2024}: the transseries embedding of the Hardy field of germs of $\Rans$-definable functions at $+\infty$ maps $g$ to a transseries whose truncation at the first infinite ordinal is $\sum_{n=0}^\infty a_n X^{-n}$, which must converge if $g$ is definable in $\Rans$.
+\end{proof}
+
+\begin{lemma}[Hukuhara--Turrittin $L^2$-averaging criterion for D-finite functions]\label{lem:ht-l2}
+Let $y \colon \oointerval{M}{\infty} \to \R$ be a nonzero D-finite function on $\oointerval{M}{\infty}$. Then there exist an integer $q \ge 1$, a real polynomial $R(X) \in \R[X]$ of degree $d \ge 0$, constants $\rho \in \R$, $m \in \Z_{\ge 0}$, $c > 0$, and an unbounded sequence $x_n \to +\infty$ such that
+\begin{equation}\label{eq:ht-log}
+\log |y(x_n)| = R\bigl(x_n^{1/q}\bigr) + \rho \log x_n + m \log\log x_n + O(1) \qquad (n \to \infty).
+\end{equation}
+In particular, if $y(x) > 0$ satisfies $c_1 x^\gamma \le -\log y(x) \le c_2 x^\gamma$ for constants $0 < c_1 \le c_2$ and all large $x$, then necessarily $\gamma = d/q \in \Q_{>0}$. Likewise, for a nonzero D-finite function on $\oointerval{0}{\alpha_0}$, substituting $x = 1/\alpha$ shows that $-\log |y(\alpha)|$ cannot be asymptotic to $\alpha^{-1}\log(1/\alpha)$ as $\alpha \downarrow 0$.
+\end{lemma}
+
+\begin{proof}
+By the Hukuhara--Turrittin theorem \cite{Sibuya1990}, on a sector containing $\oointerval{M}{\infty}$, $y(x)$ is a finite nonzero linear combination of fundamental solutions $e^{Q_j(x^{1/q})} x^{\rho_j} (\log x)^{m_j} \hat{h}_j(x^{-1/q})$ with polynomials $Q_j \in \C[X]$. Selecting those terms maximizing first $\Re Q_j(x^{1/q})$ (which defines a common real polynomial $R(x^{1/q})$), then $\Re \rho_j = \rho$, and then $m_j = m$, we obtain
+\[
+y(x) = e^{R(x^{1/q})} x^\rho (\log x)^m \bigl(S(x^{1/q}) + o(1)\bigr), \qquad
+S(u) \triangleq \sum_{\ell=1}^s c_\ell e^{i\Theta_\ell(u) + i\beta_\ell \log u},
+\]
+where $c_\ell \in \C\setminus\{0\}$, $\Theta_\ell \in \R[u]$ has $\Theta_\ell(0) = 0$, $\beta_\ell \in \R$, and the pairs $(\Theta_\ell, \beta_\ell)$ are pairwise distinct. Group terms sharing the same polynomial $\Theta_r$: for $u \in [U, U + \sqrt{U}]$, $\log u = \log U + O(U^{-1/2})$, so $S(u) = \sum_r A_r(U) e^{i\Theta_r(u)} + O(U^{-1/2})$ with $A_r(U) = \sum_{\ell \in G_r} c_\ell e^{i\beta_\ell \log U}$. By orthogonality of $v \mapsto e^{i\beta_\ell v}$ on $[V, 2V]$, $\frac{1}{V}\int_V^{2V} |A_r(e^v)|^2\dd v \to \sum_{\ell \in G_r}|c_\ell|^2 > 0$, so there exist $U_n \to \infty$ and $\delta > 0$ with $\sum_r |A_r(U_n)|^2 \ge \delta^2$. For distinct polynomials $\Theta_{r_1} \neq \Theta_{r_2}$, $(\Theta_{r_1} - \Theta_{r_2})'$ is monotone and bounded below in modulus by $c_0 > 0$ on $[U_n, U_n + \sqrt{U_n}]$ for large $n$, so one integration by parts yields $\frac{1}{\sqrt{U_n}}\int_{U_n}^{U_n + \sqrt{U_n}} e^{i(\Theta_{r_1}(u) - \Theta_{r_2}(u))}\dd u = O(U_n^{-1/2})$. Hence $\frac{1}{\sqrt{U_n}}\int_{U_n}^{U_n+\sqrt{U_n}} |S(u)|^2\dd u = \sum_r |A_r(U_n)|^2 + O(U_n^{-1/2}) \ge \delta^2/2$ for all large $n$. Picking $u_n \in [U_n, U_n + \sqrt{U_n}]$ with $|S(u_n)| \ge \delta/2$ and setting $x_n = u_n^q$ yields \eqref{eq:ht-log}. The last two claims follow immediately because $\deg R / q \in \Q_{\ge 0}$ while $\alpha^{-1}\log(1/\alpha)$ lies strictly between $\alpha^{-1}$ and $\alpha^{-r}$ for every rational $r > 1$.
+\end{proof}
+
+\begin{lemma}[Differential transcendence of $\Li_{1/2}$]\label{lem:li-half}
+The polylogarithm $\Li_{1/2}(z) \triangleq \sum_{k=1}^\infty k^{-1/2} z^k$ satisfies no nontrivial algebraic differential equation $P(z, f, f', \dots, f^{(m)}) = 0$ with $P \in \C[Z, Y_0, \dots, Y_m]\setminus\{0\}$ on any nonempty open subset of $\oointerval{0}{1}$.
+\end{lemma}
+
+\begin{proof}
+Suppose $f(z) = \Li_{1/2}(z)$ satisfies a nontrivial ADE on an open subinterval of $\oointerval{0}{1}$. Putting $w = -\log z$ ($z = e^{-w} \in \DA$), the function $g(w) \triangleq \Li_{1/2}(e^{-w})$ satisfies a nontrivial ADE $Q(e^{-w}, g(w), g'(w), \dots, g^{(m)}(w)) = 0$ with $Q \in \C[X, Y_0, \dots, Y_m]\setminus\{0\}$ on some open interval $J \subset \oointerval{0}{\infty}$. By the Lindel\"of--Wirtinger continuation of $\Li_{1/2}$, near $w = 0$ we have
+\[
+g(w) = \sqrt{\pi}\,w^{-1/2} + \sum_{n=0}^\infty \zeta\!\Bigl(\frac{1}{2} - n\Bigr)\frac{(-w)^n}{n!}, \qquad |w| < 2\pi.
+\]
+By $2\pi i$-periodicity of $e^{-w}$, $g(w)$ has a square-root singularity $\sqrt{\pi}(w - 2\pi i k)^{-1/2} + \text{holomorphic}$ at every point $w = 2\pi i k$ ($k \in \Z$). Encircling $w = 2\pi i k_1$ once counterclockwise replaces $g(w)$ by $g(w) - 2\sqrt{\pi}(w - 2\pi i k_1)^{-1/2}$. Because $(w - 2\pi i k_1)^{-1/2}$ is holomorphic at every other $2\pi i k_2$ ($k_2 \neq k_1$), encircling $m + 1$ distinct points $2\pi i k_1, \dots, 2\pi i k_{m+1}$ ($k_r \in \Z_{\ge 1}$ distinct) successively produces the analytic branch
+\[
+g_{k_1,\dots,k_{m+1}}(w) = g(w) - 2\sqrt{\pi}\sum_{r=1}^{m+1} (w - 2\pi i k_r)^{-1/2}.
+\]
+By permanence of analytic relations, every such branch satisfies
+\[
+Q\bigl(e^{-w}, g_{k_1,\dots,k_{m+1}}(w), \dots, g_{k_1,\dots,k_{m+1}}^{(m)}(w)\bigr) = 0
+\]
+at any fixed $w_0 \in J$. Put $c_j \triangleq -2\sqrt{\pi}\prod_{i=0}^{j-1}(-\frac{1}{2} - i) \neq 0$ ($c_0 = -2\sqrt{\pi}$) and $\zeta_r \triangleq (-2\pi i k_r)^{-1/2}$. Then
+\[
+\frac{\dd^j}{\dd w^j}\Bigl(-2\sqrt{\pi}(w - 2\pi i k_r)^{-1/2}\Bigr)\Big|_{w=w_0}
+= c_j\,\zeta_r^{2j+1}(1 + w_0\zeta_r^2)^{-1/2 - j} = c_j\,t_r^{2j+1},
+\]
+where $t_r \triangleq \zeta_r(1 + w_0\zeta_r^2)^{-1/2}$ is holomorphic on $|\zeta_r| < w_0^{-1/2}$ with $t_r(0) = 0$ and $t_r'(0) = 1$. Letting $k_{m+1} \to \infty$ (so $\zeta_{m+1} \to 0$) with $k_1, \dots, k_m$ fixed, the one-variable identity theorem implies that the equation holds identically for all $|\zeta_{m+1}| < w_0^{-1/2}$. Repeating the identity theorem successively for $\zeta_m, \dots, \zeta_1$ shows that
+\[
+Q\Biggl(e^{-w_0},\, g(w_0) + c_0\sum_{r=1}^{m+1} t_r,\, \dots,\, g^{(m)}(w_0) + c_m\sum_{r=1}^{m+1} t_r^{2m+1}\Biggr) \equiv 0
+\]
+for all $(t_1, \dots, t_{m+1})$ in a neighborhood of $\mathbf{0} \in \C^{m+1}$. The map $\Phi(t_1, \dots, t_{m+1}) \triangleq \bigl(c_j\sum_{r=1}^{m+1} t_r^{2j+1}\bigr)_{j=0}^m$ has Jacobian matrix $\bigl((2j+1)c_j t_r^{2j}\bigr)_{0 \le j \le m,\, 1 \le r \le m+1}$, whose determinant is a nonzero multiple of the Vandermonde determinant $\prod_{1 \le r < s \le m+1}(t_s^2 - t_r^2)$ and therefore does not vanish whenever $t_1^2, \dots, t_{m+1}^2$ are pairwise distinct. By the inverse function theorem, its image contains a nonempty open set in $\C^{m+1}$. Hence $Q(e^{-w_0}, Y_0, \dots, Y_m) \equiv 0$ as a polynomial in $(Y_0, \dots, Y_m)$ for every $w_0 \in J$, forcing $Q \equiv 0$, a contradiction.
+\end{proof}
+
+\section{Discrete Pickands Constants: Proof of Theorem~\ref{thm:H-delta}}\label{sec:H-delta}
+
+\subsection{The cases \texorpdfstring{$\alpha = 2$}{alpha = 2} and \texorpdfstring{$\alpha = 1$}{alpha = 1}, and o-minimal non-definability}\label{subsec:H-12}
+
+At $\alpha = 2$, $B_2(t) = t Z_0$ ($Z_0 \sim \mathcal{N}(0, 1)$), so $k \mapsto X_2(k\delta) = \sqrt{2}\,k\delta Z_0 - k^2\delta^2$ is concave in $k$: if $Z_0 \le \delta/\sqrt{2}$ then $X_2(k\delta) \le X_2(\delta) \le 0$ for all $k \ge 1$, whereas if $Z_0 > \delta/\sqrt{2}$ then $X_2(\delta) > 0$. Thus $\min(1, \sup_{k \ge 1} e^{X_2(k\delta)}) = \min(1, e^{X_2(\delta)})$ almost surely, giving
+\[
+\cH_2^\delta = \frac{1}{\delta}\bigl(1 - 2\bar{\Phi}(\delta/\sqrt{2})\bigr) = \frac{1}{\delta}\operatorname{erf}\!\Bigl(\frac{\delta}{2}\Bigr).
+\]
+This function satisfies the second-order linear ODE $\delta y'' + (2 + \frac{\delta^2}{2})y' + \frac{\delta}{2} y = 0$ (hence is D-finite and in $\cE \subset \DA$). However, at $\delta \to +\infty$, $e^{\delta^2/4}\delta(1 - \delta\cH_2^\delta) = 2 e^{\delta^2/4}\delta\bar{\Phi}(\delta/\sqrt{2}) \sim \frac{2}{\sqrt{\pi}}\sum_{n=0}^\infty (-1)^n (2n-1)!!\, 2^{n+1}\delta^{-2n}$ has factorially divergent coefficients, so $\delta \mapsto \cH_2^\delta \notin \Rans$ on $\oointerval{M}{\infty}$ by Lemma~\ref{lem:rss}. This proves Theorem~\ref{thm:H-delta}(i).
+
+At $\alpha = 1$, $X_1(k\delta)$ is a Gaussian random walk with increments $\mathcal{N}(-\delta, 2\delta)$, and Spitzer's identity gives \cite{BisewskiJasnovidov2025}
+\[
+h(\delta) \triangleq \log\bigl(\delta\cH_1^\delta\bigr) = -2\sum_{k=1}^\infty \frac{1}{k}\,\bar{\Phi}\Bigl(\sqrt{\frac{k\delta}{2}}\Bigr), \qquad \delta > 0.
+\]
+Differentiating term by term (justified by normal convergence on $\cointerval{\delta_0}{\infty}$) gives
+\[
+h'(\delta) = \sum_{k=1}^\infty \frac{2}{k}\cdot\frac{1}{\sqrt{2\pi}} e^{-k\delta/4}\cdot \frac{\sqrt{k}}{2\sqrt{2\delta}}
+= \frac{1}{2\sqrt{\pi\delta}}\,\Li_{1/2}\bigl(e^{-\delta/4}\bigr).
+\]
+If $\delta \mapsto \cH_1^\delta \in \DA(I)$ on some open interval $I \subset \oointerval{0}{\infty}$, then $h'(\delta) = \frac{1}{\delta} + \frac{(\cH_1^\delta)'}{\cH_1^\delta} \in \DA(I)$, hence $\delta \mapsto \Li_{1/2}(e^{-\delta/4}) \in \DA(I)$. Composing with $\delta = -4\log z \in \DA$ yields $\Li_{1/2}(z) \in \DA(J)$ on an open subinterval $J \subset \oointerval{0}{1}$, contradicting Lemma~\ref{lem:li-half}. This proves Theorem~\ref{thm:H-delta}(ii).
+
+For general $\alpha \in \ocinterval{0}{2}$, put $t \triangleq \frac{1}{4}\delta^\alpha$ and $F(t) \triangleq 1 - \delta\cH_\alpha^\delta = \EE[\min(1, \sup_{k \ge 1} e^{X_\alpha(k\delta)})]$ (by discrete telescoping, Lemma~\ref{lem:cauchy} below). Since $\EE[\min(1, e^{X_\alpha(k\delta)})] = 2\bar{\Phi}(\sqrt{2t}\,k^{\alpha/2})$, Bonferroni bounds give
+\begin{equation}\label{eq:F-lead}
+F(t) = 2\bar{\Phi}(\sqrt{2t}) + O\bigl(e^{-2^\alpha t}\bigr) \qquad (t \to +\infty).
+\end{equation}
+Since $e^t \sqrt{t}\,F(t) = 2 e^t \sqrt{t}\,\bar{\Phi}(\sqrt{2t}) + O(e^{-(2^\alpha - 1)t})$ shares the exact factorially divergent asymptotic series $\sqrt{1/\pi}\sum_{n=0}^\infty (-1)^n (2n-1)!!/(2t)^n$ of $2e^t\sqrt{t}\bar{\Phi}(\sqrt{2t})$ in $t^{-1}$ (and $t = \frac{1}{4}\delta^\alpha$ is definable in $\Ranexp$), Lemma~\ref{lem:rss} implies $\delta \mapsto \cH_\alpha^\delta \notin \Rans$ on $\oointerval{M}{\infty}$ for every $\alpha \in \ocinterval{0}{2}$. Furthermore, if $\alpha \in \oointerval{0}{2}\setminus\Q$, then $y(\delta) = 1 - \delta\cH_\alpha^\delta$ satisfies $-\log y(\delta) = \frac{1}{4}\delta^\alpha + O(\log\delta)$ as $\delta \to \infty$, so Lemma~\ref{lem:ht-l2} immediately implies that $\delta \mapsto \cH_\alpha^\delta$ is not D-finite on $\oointerval{M}{\infty}$ for any irrational $\alpha \in \oointerval{0}{2}\setminus\Q$. This proves Theorem~\ref{thm:H-delta}(iv).
+
+\subsection{One-sided telescoping, adaptive Cauchy bounds, and orthant transseries}\label{subsec:H-setup}
+
+We now prove Theorem~\ref{thm:H-delta}(iii) for all $\alpha \in \oointerval{0}{2}\setminus\{1\}$. Put $t \triangleq \frac{1}{4}\delta^\alpha$, $\mathbf{Z}_n \triangleq (B_\alpha(1), \dots, B_\alpha(n))^\top \sim \mathcal{N}(\mathbf{0}, \boldsymbol{\Sigma}_n)$ with $(\boldsymbol{\Sigma}_n)_{ij} = \frac{1}{2}(i^\alpha + j^\alpha - |i - j|^\alpha)$, $\mathbf{a}_n \triangleq (1^\alpha, \dots, n^\alpha)^\top$, and $X_j(t) \triangleq 2\sqrt{2t}\,Z_j - 4t j^\alpha$. Define the one-sided approximants ($G_0 \equiv 0$)
+\begin{equation}\label{eq:Gn-def}
+G_n(t) \triangleq \EE\Bigl[\min\Bigl(1,\, \max_{1 \le j \le n} e^{X_j(t)}\Bigr)\Bigr], \qquad
+\Delta_k(t) \triangleq G_k(t) - G_{k-1}(t).
+\end{equation}
+Notice that all pairwise distances $|i - j|$ appearing in $\boldsymbol{\Sigma}_{p-1}$ are at most $p - 2 < p$, so every entry of $\boldsymbol{\Sigma}_{p-1}$ and $\mathbf{a}_{p-1}$ belongs to the field $\FF_{p-1} \triangleq \Q(1^\alpha, 2^\alpha, \dots, (p-1)^\alpha)$.
+
+\begin{lemma}[One-sided telescoping and adaptive Cauchy derivative bound]\label{lem:cauchy}
+For every $\alpha \in \oointerval{0}{2}$, $F(t) = 1 - \delta\cH_\alpha^\delta = \sum_{k=1}^\infty \Delta_k(t)$ is $C^\infty$ on $\oointerval{0}{\infty}$, and for every integer $N \ge 4$, every $j \ge 0$, and every $\varepsilon \in \oointerval{0}{1/2}$,
+\begin{equation}\label{eq:cauchy-bound}
+\bigl|(F - G_N)^{(j)}(t)\bigr| \le \sum_{k=N+1}^\infty |\Delta_k^{(j)}(t)| = O_{N,j,\varepsilon}\bigl(e^{-(1-\varepsilon)(N+1)^\alpha t}\bigr) \qquad (t \to +\infty).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The telescoping identity $1 - \delta\cH_\alpha^\delta = \lim_{n\to\infty} G_n(t) = \sum_{k=1}^\infty \Delta_k(t)$ follows by tilting $\max_{1 \le j \le n} e^{X_\alpha(j\delta)}$ by $e^{X_\alpha(\delta)}$ (as in \cite[Lemma~3.3]{PortierSmall2026}). Substituting $\mathbf{Z}_k = \sqrt{2t}\,\mathbf{u}$ gives $X_j(t) = 4t(u_j - j^\alpha)$ and
+\[
+\Delta_k(t) = \frac{(2t)^{k/2}}{(2\pi)^{k/2}\sqrt{\det\boldsymbol{\Sigma}_k}}
+\int_{E_k} \Bigl(\min\bigl(1, e^{4t(u_k - k^\alpha)}\bigr) - \max_{1 \le j < k}\min\bigl(1, e^{4t(u_j - j^\alpha)}\bigr)\Bigr) e^{-t\,\mathbf{u}^\top\boldsymbol{\Sigma}_k^{-1}\mathbf{u}}\dd\mathbf{u},
+\]
+where $E_k \triangleq \{\mathbf{u} \in \R^k : u_k - k^\alpha > \max_{1 \le j < k}(u_j - j^\alpha) \text{ and } \max_{1 \le j < k}(u_j - j^\alpha) < 0\}$ is independent of $t$. Splitting $E_k$ into $E_k^+ = E_k \cap \{u_k \ge k^\alpha\}$ and $E_k^- = E_k \cap \{u_k < k^\alpha\}$ and subdividing by $\arg\max_{j<k}(u_j - j^\alpha)$ yields a holomorphic extension $\Delta_k(z)$ to $\{\Re z > 0\}$. For $\Re z > 0$, $|1 - e^{4z(u_m - m^\alpha)}| \le 2$ on $E_k^+$ and $|e^{4z(u_k - k^\alpha)} - e^{4z(u_m - m^\alpha)}| \le 2 e^{4(\Re z)(u_k - k^\alpha)}$ on $E_k^-$, whence
+\[
+|\Delta_k(z)| \le 2\Bigl(\frac{|z|}{\Re z}\Bigr)^{k/2}\Bigl(\PP(X_k(\Re z) \ge 0) + \EE\bigl[e^{X_k(\Re z)}\ind{X_k(\Re z) < 0}\bigr]\Bigr)
+\le 4\Bigl(1 + \Bigl(\frac{\Im z}{\Re z}\Bigr)^2\Bigr)^{k/4} e^{-k^\alpha \Re z}.
+\]
+For $k \ge 4$ and $t > 0$, apply Cauchy's integral formula on the adaptive circle $|z - t| = r_k \triangleq \frac{\varepsilon t}{\sqrt{k}}$. On this circle, $\Re z \ge (1 - \varepsilon)t$ and $|\Im z|/\Re z \le 2\varepsilon/\sqrt{k}$, so $(1 + (\Im z/\Re z)^2)^{k/4} \le e^{\varepsilon^2}$. Hence
+\[
+|\Delta_k^{(j)}(t)| \le \frac{j!}{r_k^j}\sup_{|z-t|=r_k}|\Delta_k(z)|
+\le 4 e^{\varepsilon^2} j!\,\varepsilon^{-j}\,k^{j/2}\,t^{-j}\,e^{-(1-\varepsilon) k^\alpha t}.
+\]
+Because $\sum_{k=1}^\infty k^{j/2} e^{-(1-\varepsilon)k^\alpha t}$ converges uniformly on $\cointerval{t_0}{\infty}$ for every $t_0 > 0$, $F = \sum_{k=1}^\infty \Delta_k$ is $C^\infty$ and \eqref{eq:cauchy-bound} holds.
+\end{proof}
+
+\begin{lemma}[D-finiteness and exponent field of $G_n(t)$]\label{lem:orthants}
+For every $n \ge 1$, $G_n(t)$ is D-finite on $\oointerval{0}{\infty}$, and its exact Hukuhara--Turrittin transseries as $t \to +\infty$ has the form
+\begin{equation}\label{eq:Gn-trans}
+G_n(t) \sim \sum_{\mu \in E_n} e^{-\mu t} \sum_{r = r_0(\mu)}^\infty c_{\mu, r}\,t^{-r/2}
+\end{equation}
+(no logarithmic terms, half-integer powers of $t$), where $E_n \subset \FF_n \cap \cointerval{0}{\infty}$ is finite.
+\end{lemma}
+
+\begin{proof}
+Partitioning $\R^n$ into $\{\max_{1 \le j \le n} X_j \ge 0\}$ and the $n$ cones $\{X_m < 0,\, X_m \ge X_j\ (\forall j \neq m)\}$ and tilting the $m$-th cone by $e^{X_m(t)}$ (under which $\mathbf{Z}_n - 2\sqrt{2t}\,\boldsymbol{\Sigma}_n \mathbf{e}_m \sim \mathcal{N}(\mathbf{0}, \boldsymbol{\Sigma}_n)$ and the cone constraints become $\tilde{Z}_m < -\sqrt{2t}\,m^\alpha$ and $\tilde{Z}_j - \tilde{Z}_m \le \sqrt{2t}\,|j - m|^\alpha$), we write $G_n(t)$ as $1$ minus/plus a finite sum of $n$-dimensional orthant probabilities $\Phi_n(\sqrt{2t}\,\tilde{\mathbf{a}}; \tilde{\boldsymbol{\Sigma}})$ with $\tilde{\mathbf{a}} \in \FF_n^n$ and positive-definite $\tilde{\boldsymbol{\Sigma}} \in \FF_n^{n\times n}$.
+
+We show by induction on $d \ge 1$ that for any subfield $\FF \subset \R$, $\mathbf{a} \in \FF^d$, and positive-definite $\boldsymbol{\Sigma} \in \FF^{d\times d}$, $f(t) = \Phi_d(\sqrt{2t}\,\mathbf{a}; \boldsymbol{\Sigma})$ is D-finite with transseries of the form \eqref{eq:Gn-trans} whose exponents are all of the form $\mathbf{a}_T^\top \boldsymbol{\Sigma}_T^{-1}\mathbf{a}_T \in \FF \cap \cointerval{0}{\infty}$ ($T \subset \{1, \dots, d\}$). For $d = 1$, $\Phi(\sqrt{2t}\,a/\sigma)$ is D-finite with exponents $\{0, a^2/\sigma^2\} \subset \FF$ and no $\log t$. For $d \ge 2$, differentiating under the integral gives
+\[
+f'(t) = \sum_{i=1}^d \frac{a_i}{2\sqrt{\pi\Sigma_{ii} t}}\,e^{-(a_i^2/\Sigma_{ii})t}\,
+\Phi_{d-1}\bigl(\sqrt{2t}\,\mathbf{a}_i^{\mathrm{cond}};\, \boldsymbol{\Sigma}_i^{\mathrm{cond}}\bigr),
+\]
+where $\mathbf{a}_i^{\mathrm{cond}} = \mathbf{a}_{-i} - \frac{a_i}{\Sigma_{ii}}\boldsymbol{\Sigma}_{-i,i} \in \FF^{d-1}$ and $\boldsymbol{\Sigma}_i^{\mathrm{cond}} = \boldsymbol{\Sigma}_{-i,-i} - \frac{1}{\Sigma_{ii}}\boldsymbol{\Sigma}_{-i,i}\boldsymbol{\Sigma}_{i,-i} \in \FF^{(d-1)\times(d-1)}$. Every nonzero summand has $a_i \neq 0$, hence $a_i^2/\Sigma_{ii} > 0$. By the induction hypothesis and the Schur complement identity, $f'(t)$ is D-finite with strictly positive exponents $\mathbf{a}_{U\cup\{i\}}^\top \boldsymbol{\Sigma}_{U\cup\{i\}}^{-1}\mathbf{a}_{U\cup\{i\}} \in \FF$ and half-integer powers of $t$ (no $\log t$). Integrating $f(t) = f(\infty) - \int_t^\infty f'(s)\dd s$ preserves D-finiteness, introduces no $\log t$ (since all exponents of $f'$ are strictly positive), and adds at most the exponent $0 \in \FF$.
+\end{proof}
+
+\subsection{Exact rates \texorpdfstring{$\lambda_k$}{lambda\_k}, strict separation, and Galois escape}\label{subsec:H-rates}
+
+For each $k \ge 1$, define the convex quadratic program
+\begin{equation}\label{eq:lambda-k}
+\lambda_k \triangleq \min\bigl\{\mathbf{u}^\top \boldsymbol{\Sigma}_k^{-1}\mathbf{u} : u_k \ge k^\alpha,\; u_j \le j^\alpha\ (1 \le j \le k - 1)\bigr\}.
+\end{equation}
+Dropping the constraints $u_j \le j^\alpha$ gives $\lambda_k \ge (k^\alpha)^2/\Sigma_{kk} = k^\alpha$. The unique minimizer $\mathbf{u}^*$ has an active set $T_k = S_k \cup \{k\}$ ($S_k \subset \{1, \dots, k-1\}$) necessarily containing $k$ with strict KKT multiplier $\mu_k^* > 0$ (otherwise $\mathbf{0}$ would be the unconstrained minimizer, contradicting $u_k \ge k^\alpha$), and $\lambda_k = \mathbf{a}_{T_k}^\top \boldsymbol{\Sigma}_{T_k}^{-1}\mathbf{a}_{T_k}$.
+
+\begin{lemma}[Exact leading exponent of $\Delta_k$]\label{lem:rate-delta}
+For every $\alpha \in \oointerval{0}{2}$ and every $k \ge 1$, the exact Hukuhara--Turrittin transseries of $\Delta_k(t) = G_k(t) - G_{k-1}(t)$ has smallest exponent $\lambda_k$, with leading term $c_k t^{-\gamma_k} e^{-\lambda_k t}$ for some $c_k > 0$ and $\gamma_k \in \frac{1}{2}\Z$.
+\end{lemma}
+
+\begin{proof}
+Write $\Delta_k(t) = I_k^+(t) + I_k^-(t)$ corresponding to $E_k^+ = E_k \cap \{u_k \ge k^\alpha\}$ and $E_k^- = E_k \cap \{u_k < k^\alpha\}$. On $E_k^+$, $\mathbf{u}$ is feasible for \eqref{eq:lambda-k}, so $\mathbf{u}^\top \boldsymbol{\Sigma}_k^{-1}\mathbf{u} \ge \lambda_k$, yielding $I_k^+(t) \le C t^{k/2} e^{-\lambda_k t}$. For the lower bound, expand $(\mathbf{u}^* + \mathbf{v})^\top \boldsymbol{\Sigma}_k^{-1}(\mathbf{u}^* + \mathbf{v}) = \lambda_k + 2(\boldsymbol{\mu}^*)^\top\mathbf{v} + \mathbf{v}^\top\boldsymbol{\Sigma}_k^{-1}\mathbf{v}$ on the box $v_k \in [t^{-1}, 2t^{-1}]$, $v_j \in [-2t^{-1}, -t^{-1}]$ ($j \in S_k$), and $|v_j| \le t^{-1/2}$ ($j \notin T_k$); for large $t$, this box lies inside $E_k^+$, the integrand is at least $1 - e^{-4}$, and its Gaussian measure is at least $c_k' t^{-|T_k|/2} e^{-\lambda_k t}$ ($c_k' > 0$). On $E_k^-$, the effective exponent is $Q_A(\mathbf{u}) = \mathbf{u}^\top\boldsymbol{\Sigma}_k^{-1}\mathbf{u} - 4(u_k - k^\alpha)$. Setting $v_j \triangleq 2\Sigma_{jk} - u_j$ gives $\mathbf{v}^\top\boldsymbol{\Sigma}_k^{-1}\mathbf{v} = Q_A(\mathbf{u})$, $v_k \ge k^\alpha$, and $v_k - v_j \le (k - j)^\alpha$ ($j < k$). Then the time-reversed vector $w_k \triangleq v_k$, $w_{k-j} \triangleq v_k - v_j$ satisfies $\mathbf{w}^\top\boldsymbol{\Sigma}_k^{-1}\mathbf{w} = \mathbf{v}^\top\boldsymbol{\Sigma}_k^{-1}\mathbf{v}$ (since $(B_\alpha(k) - B_\alpha(k - m))_{m=1}^k$ has covariance $\boldsymbol{\Sigma}_k$) and is feasible for \eqref{eq:lambda-k}. Thus $\min_{E_k^-} Q_A = \lambda_k$ identically, giving $I_k^-(t) \le C t^{k/2} e^{-\lambda_k t}$. Combining $c_k' t^{-|T_k|/2} e^{-\lambda_k t} \le \Delta_k(t) \le 2C t^{k/2} e^{-\lambda_k t}$ with Lemma~\ref{lem:orthants} forces the exact transseries of $\Delta_k$ to start at $e^{-\lambda_k t}$ with a strictly positive coefficient.
+\end{proof}
+
+\begin{lemma}[Strict separation $\lambda_k > \lambda_p$ for $k > p$]\label{lem:separation}
+For every $\alpha \in \oointerval{0}{2}\setminus\{1\}$, there exists an integer $K_\alpha \ge 1$ such that $\lambda_k > \lambda_p$ strictly for all $k > p \ge K_\alpha$.
+\end{lemma}
+
+\begin{proof}
+\emph{Case 1: $\alpha \in \oointerval{0}{1}$.} The unconstrained minimizer of $\mathbf{u}^\top\boldsymbol{\Sigma}_k^{-1}\mathbf{u}$ subject only to $u_k = k^\alpha$ has coordinates $u_j = \frac{\Sigma_{jk}}{\Sigma_{kk}} k^\alpha = \frac{1}{2}(k^\alpha + j^\alpha - (k-j)^\alpha) < j^\alpha$ strictly for every $1 \le j < k$, because $k^\alpha < j^\alpha + (k-j)^\alpha$. Hence $S_k = \emptyset$ and $\lambda_k = k^\alpha$, which is strictly increasing for all $k \ge 1$ ($K_\alpha = 1$).
+
+\emph{Case 2: $\alpha \in \oointerval{1}{2}$.} Put $H = \alpha/2 \in \oointerval{1/2}{1}$ and $x = \alpha - 1 = 2H - 1 \in \oointerval{0}{1}$. By self-similarity of $B_\alpha$, $\lambda_k = k^\alpha L_k$, where in the reproducing kernel Hilbert space (RKHS) $\mathcal{H}([0, 1])$ of $B_\alpha$ on $[0, 1]$,
+\[
+L_k = \min\bigl\{\|h\|_{\mathcal{H}([0,1])}^2 : h(1) \ge 1,\; h(j/k) \le (j/k)^\alpha\ (1 \le j < k)\bigr\}
+\le L_\infty \triangleq \|t^\alpha\|_{\mathcal{H}([0,1])}^2.
+\]
+Using the Molchan--Golosov kernel $K_H(t, s) = c_H s^{\frac{1}{2}-H}\int_s^t u^{H-\frac{1}{2}}(u - s)^{H-\frac{3}{2}}\dd u$ (with $c_H^2 = H(2H-1)/B(2-2H, H-\frac{1}{2})$), direct differentiation shows $t^{2H} = \int_0^t K_H(t, s)\,g(s)\dd s$ for $g(s) = A s^{H-\frac{1}{2}}$ with $A = 2H(H-\frac{1}{2})/c_H$, whence
+\[
+L_\infty = \int_0^1 g(s)^2\dd s = \Bigl(H - \frac{1}{2}\Bigr)B\Bigl(2 - 2H,\, H - \frac{1}{2}\Bigr)
+= \frac{\Gamma(2 - \alpha)\,\Gamma\bigl(\frac{\alpha+1}{2}\bigr)}{\Gamma\bigl(\frac{3-\alpha}{2}\bigr)}.
+\]
+The continuous dual weight $\rho$ satisfying $H(2H-1)\int_0^1 |s - u|^{2H-2}\rho(u)\dd u = 2H s^{2H-1}$ on $\oointerval{0}{1}$ (equivalently $\int_0^1 \rho(u)\dd_u K_H(u, s) = g(s)$) is found by Abel inversion:
+\[
+\rho(u) = C\Bigl[u^{\frac{1}{2}-H}(1-u)^{\frac{1}{2}-H} - (2H-1)\int_u^1 (1-t)^{\frac{1}{2}-H} t^{-H-\frac{1}{2}}\dd t\Bigr], \qquad
+C \triangleq \frac{\Gamma(2 - 2H)}{\Gamma(\frac{3}{2} - H)^2}.
+\]
+Differentiating gives the one-term identity
+\begin{equation}\label{eq:rho-prime}
+\rho'(u) = C\Bigl(H - \frac{1}{2}\Bigr)\bigl(u(1-u)\bigr)^{-H-\frac{1}{2}} > 0 \qquad (u \in \oointerval{0}{1}),
+\end{equation}
+so $\rho$ is strictly increasing on $\oointerval{0}{1}$, with $\rho(\frac{1}{2}) = 1$ and $\rho(u) + \rho(1-u) = 2$.
+
+Let $\bar{\rho}_k$ be the piecewise-constant cell average $\bar{\rho}_j = k\int_{I_j}\rho(u)\dd u$ on $I_j = [\frac{j-1}{k}, \frac{j}{k}]$ ($1 \le j \le k$). Then $\bar{\rho}_1 < \bar{\rho}_2 < \dots < \bar{\rho}_k$ and $\bar{\rho}_k > 1 > 0$. Setting $\mu_j \triangleq \bar{\rho}_j - \bar{\rho}_{j+1} < 0$ ($j < k$) and $\mu_k \triangleq \bar{\rho}_k > 0$ yields a feasible dual vector for $L_k$ (since $\sum_{j=1}^k \mu_j B_\alpha(j/k) = \int_0^1 \bar{\rho}_k(u)\dd B_\alpha(u)$). By quadratic duality around the continuous optimum $\rho$, putting $\eta_k \triangleq \rho - \bar{\rho}_k$,
+\[
+L_\infty - L_k \le \|\eta_k\|_{\mathcal{H}^*([0,1])}^2 = H(2H-1)\sum_{i,j=1}^k C_{ij}, \qquad
+C_{ij} \triangleq \int_{I_i}\int_{I_j} |u - v|^{2H-2}\eta_k(u)\eta_k(v)\dd u\dd v.
+\]
+On each cell $I_j$, the antiderivative $E_j(u) \triangleq \int_{(j-1)/k}^u \eta_k(s)\dd s$ vanishes at both endpoints and satisfies $E_j(u) \le 0$ everywhere (since $\rho$ is strictly increasing). For every $i \neq j$, integrating by parts once in $u$ and once in $v$ gives
+\[
+C_{ij} = -(2 - \alpha)(3 - \alpha)\int_{I_i}\int_{I_j} |u - v|^{\alpha - 4}\,E_i(u) E_j(v)\dd u\dd v \le 0.
+\]
+Dropping all negative off-diagonal terms yields $L_\infty - L_k \le H(2H-1)\sum_{j=1}^k C_{jj}$. By symmetry $C_{k+1-j, k+1-j} = C_{jj}$, scaling $u = \frac{j-1+y}{k}$ on the left half $1 \le j \le \lfloor k/2\rfloor$, and dominated convergence (using $(1 - u)^{-H-1/2} \le 2^{H+1/2}$ on $[0, \frac{1}{2}]$ and $\sum_{j=2}^\infty (j-1)^{-2H-1} < \infty$), we obtain
+\[
+\limsup_{k \to \infty} k\Bigl(1 - \frac{L_k}{L_\infty}\Bigr) \le \frac{\mathrm{pref}(\alpha)}{L_\infty}\Bigl(D_1(\alpha) + \sum_{j=2}^\infty D_j(\alpha)\Bigr),
+\]
+where $\frac{\mathrm{pref}(\alpha)}{L_\infty} = \frac{(1+x)\,x\,\Gamma(1-x)}{\Gamma(1-x/2)^3\Gamma(1+x/2)}$ and $D_j(\alpha) = \iint_{[0,1]^2} (|u - v|^{x-1} - 1) f_j(u) f_j(v)\dd u\dd v$ with $f_j(u) = (j - 1 + u)^{-x/2} - \int_0^1 (j - 1 + s)^{-x/2}\dd s$.
+\begin{itemize}[leftmargin=2em]
+\item For $j = 1$, direct Beta integration gives $D_1(\alpha) = \frac{1}{1-x^2/4}\bigl[\frac{x}{(1-x/2)(1+x)} - \frac{x^2}{2} B(x, 1-\frac{x}{2})\bigr]$. Since $t^{x-1} \ge 1$ and $(1-t)^{-x/2} \ge 1$ on $\oointerval{0}{1}$, $(t^{x-1} - 1)((1-t)^{-x/2} - 1) \ge 0$ implies
+\[
+B\Bigl(x, 1 - \frac{x}{2}\Bigr) \ge \int_0^1 \bigl(t^{x-1} + (1-t)^{-x/2} - 1\bigr)\dd t = \frac{1}{x} + \frac{1}{1 - x/2} - 1,
+\]
+which simplifies algebraically to $D_1(\alpha) \le \frac{x(1-x)(2+x+x^2)}{4(1-x^2/4)(1-x/2)(1+x)}$.
+\item For $j \ge 2$, monotonicity of $f_j$ gives $|f_j(u)| \le \frac{x}{2}(j-1)^{-1-x/2}$, while $\iint_{[0,1]^2}(|u-v|^{x-1}-1)\dd u\dd v = \frac{(1-x)(2+x)}{x(1+x)}$. Summing $\sum_{m=1}^\infty m^{-2-x} \le \pi^2/6$ yields $\sum_{j=2}^\infty D_j(\alpha) \le \frac{\pi^2}{24}\frac{x(1-x)(2+x)}{1+x}$.
+\end{itemize}
+Now simplify the Gamma prefactor using $(1-x)\Gamma(1-x) = \Gamma(2-x) \le 1$, $\Gamma(1-\frac{x}{2})\Gamma(1+\frac{x}{2}) = \frac{\pi x/2}{\sin(\pi x/2)} \ge 1$, and convexity of $\Gamma$ at $2$ ($\Gamma'(2) = 1 - \gamma_{\mathrm{E}} < \frac{1}{2}$, so $\Gamma(1-\frac{x}{2}) = \frac{\Gamma(2-x/2)}{1-x/2} \ge \frac{1-x/4}{1-x/2}$):
+\[
+\frac{1}{\alpha}\limsup_{k \to \infty} k\Bigl(1 - \frac{L_k}{L_\infty}\Bigr)
+\le \frac{x^2(2 + x + x^2)}{4(1+x)(1+\frac{x}{2})(1-\frac{x}{4})^2} + \frac{\pi^2}{24}\frac{x^2(2+x)(1-\frac{x}{2})^2}{(1+x)(1-\frac{x}{4})^2}
+\le \frac{16}{27} + \frac{\pi^2}{36} < 0.87 < 1,
+\]
+where the last inequality follows from the exact factorizations on $[0, 1]$:
+\begin{align*}
+2(1+x)(2+x)(4-x)^2 - 27x^2(2+x+x^2)
+&= (1-x)(25x^3 + 62x^2 + 128x + 64) \ge 0, \\
+(1+x)(4-x)^2 - 6x^2(2+x)(2-x)^2
+&= (1-x)\bigl(16(1-x^2) + 15x(1-x) \\
+&\qquad\qquad\qquad + 6x(1-x^2) + 3x + 6x^4\bigr) \ge 0.
+\end{align*}
+Consequently, there exists $K_\alpha$ such that $L_k \ge L_\infty(1 - 0.9\,\alpha/k)$ for all $k \ge K_\alpha$. For every $k > p \ge K_\alpha$ (increasing $K_\alpha$ if needed), since $L_p \le L_\infty$,
+\[
+\frac{\lambda_k}{\lambda_p} = \Bigl(\frac{k}{p}\Bigr)^\alpha \frac{L_k}{L_p}
+\ge \Bigl(1 + \frac{1}{p}\Bigr)^\alpha\Bigl(1 - \frac{0.9\,\alpha}{p+1}\Bigr) = 1 + \frac{0.1\,\alpha}{p} + O(p^{-2}) > 1. \qedhere
+\]
+\end{proof}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_rkhs_separation.pdf}
+\caption{Illustration of Lemma~\ref{lem:separation}. Left: normalized decay rates $L_k(\alpha) = \lambda_k(\alpha)/k^\alpha$ versus the continuous RKHS limit $L_\infty(\alpha) = \Gamma(2-\alpha)\Gamma(\frac{\alpha+1}{2})/\Gamma(\frac{3-\alpha}{2})$. Right: the analytic bound $\le \frac{16}{27} + \frac{\pi^2}{36} \approx 0.867 < 1$ compared with the exact relative discretization loss $k(1 - L_k/L_\infty)/\alpha$.}
+\label{fig:rkhs}
+\end{figure}
+
+\begin{lemma}[Field escape $\lambda_p \notin \FF_{p-1}$]\label{lem:escape}
+Let $\alpha \in \oointerval{0}{2}\setminus\{1\}$.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em]
+\item If $\alpha = r/s \in \Q$ in lowest terms ($s \ge 2$), then $\lambda_p \notin \FF_{p-1}$ for every prime $p > s$.
+\item If $\alpha \in \oointerval{0}{2}\setminus(\Q \cup \mathcal{E}_{\mathrm{exc}})$, then $\lambda_p \notin \FF_{p-1}$ for infinitely many primes $p$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In case~(i), for any prime $p > s$, the discriminant of $X^s - q$ ($q < p$) divides $s^s q^{s-1}$, which is coprime to $p$; hence $p$ is unramified in $\FF_{p-1} = \Q(1^{r/s}, \dots, (p-1)^{r/s})$, whereas $p$ is totally ramified of ramification index $s$ in $\Q(p^{r/s})$, giving $[\FF_{p-1}(p^{r/s}) : \FF_{p-1}] = s$. In case~(ii), by definition of $\mathcal{E}_{\mathrm{exc}}$, there are infinitely many primes $p$ such that $p^\alpha$ is transcendental over $\FF_{p-1}$.
+
+For any such prime $p$, let $T_p = S_p \cup \{p\}$ be the active set of \eqref{eq:lambda-k}. If $S_p = \emptyset$, then $\lambda_p = p^\alpha \notin \FF_{p-1}$. Suppose $S_p \neq \emptyset$ and write $X \triangleq p^\alpha$. Since $\Sigma_{jp} = \frac{1}{2} X + d_j$ with $d_j = \frac{1}{2}(j^\alpha - (p-j)^\alpha) \in \FF_{p-1}$, the Schur complement identity yields $\lambda_p = \lambda_{S_p} + R(X)$, where $\lambda_{S_p} = \mathbf{a}_{S_p}^\top \boldsymbol{\Sigma}_{S_p}^{-1}\mathbf{a}_{S_p} \in \FF_{p-1}$ and
+\[
+R(X) \triangleq \frac{\bigl(X - (\frac{1}{2}X\mathbf{1} + \mathbf{d})^\top\boldsymbol{\Sigma}_{S_p}^{-1}\mathbf{a}_{S_p}\bigr)^2}{D(X)}, \qquad
+D(X) \triangleq X - \Bigl(\frac{1}{2}X\mathbf{1} + \mathbf{d}\Bigr)^\top\boldsymbol{\Sigma}_{S_p}^{-1}\Bigl(\frac{1}{2}X\mathbf{1} + \mathbf{d}\Bigr).
+\]
+At $X = p^\alpha > 0$, $D(p^\alpha) = \Var(B_\alpha(p) \mid \mathbf{B}_{S_p}) > 0$ and the numerator is strictly positive (as $\mu_p^* > 0$), so $R(p^\alpha) > 0$.
+\begin{itemize}[leftmargin=2em]
+\item If $s \ge 3$ or $p^\alpha$ is transcendental over $\FF_{p-1}$: the quadratic $D(X) \in \FF_{p-1}[X]$ has negative leading coefficient $-\frac{1}{4}\mathbf{1}^\top\boldsymbol{\Sigma}_{S_p}^{-1}\mathbf{1} < 0$ and positive value $D(p^\alpha) > 0$, hence strictly positive discriminant, so it cannot be proportional to the perfect-square numerator (discriminant $0$). Thus $\lambda_p \in \FF_{p-1}$ would force $p^\alpha$ to satisfy a nonzero polynomial equation of degree at most $2$ over $\FF_{p-1}$, a contradiction.
+\item If $s = 2$ ($\alpha = 3/2$): $[\FF_{p-1}(\sqrt{p}) : \FF_{p-1}] = 2$, so there exists a Galois automorphism $\sigma_p \in \operatorname{Gal}(\FF_{p-1}(\sqrt{p})/\FF_{p-1})$ fixing $\FF_{p-1}$ and sending $X = p^{3/2} \mapsto -X = -p^{3/2}$. Because $\boldsymbol{\Sigma}_{S_p}^{-1}$ is positive definite,
+\[
+D(-X) = -X - \Bigl(-\frac{1}{2}X\mathbf{1} + \mathbf{d}\Bigr)^\top\boldsymbol{\Sigma}_{S_p}^{-1}\Bigl(-\frac{1}{2}X\mathbf{1} + \mathbf{d}\Bigr) \le -X < 0,
+\]
+while the numerator at $-X$ is a real square $\ge 0$. Hence $R(-X) \le 0 < R(X)$, so $\sigma_p(\lambda_p) = \lambda_{S_p} + R(-X) \le \lambda_{S_p} < \lambda_p$, proving $\lambda_p \notin \FF_{p-1}$. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Completion of the proof of Theorem~\ref{thm:H-delta}(iii)}\label{subsec:H-complete}
+
+\begin{proof}[Proof of Theorem~\ref{thm:H-delta}\textup{(iii)}]
+Suppose for contradiction that $\delta \mapsto \cH_\alpha^\delta \in \DA(\oointerval{M}{\infty})$. Since $\delta(t) = (4t)^{1/\alpha}$ satisfies the order-1 ADE $t\delta'(t) = \frac{1}{\alpha}\delta(t)$, the composition $F(t) = 1 - \delta(t)\cH_\alpha^{\delta(t)}$ belongs to $\DA(\oointerval{M_1}{\infty})$, and eliminating the independent variable $t$ by differentiation yields a nontrivial autonomous ADE $P(F, F', \dots, F^{(m)}) = 0$ on $\oointerval{M_1}{\infty}$.
+
+Choose $P \in \C[Y_0, \dots, Y_m]\setminus\{0\}$ of \emph{minimal total degree} among all nonzero polynomials such that $P(F, \dots, F^{(m)}) = O(e^{-\Lambda t})$ as $t \to +\infty$ for every $\Lambda > 0$. Clearly $\deg P \ge 1$. Put $Q_j \triangleq \partial P/\partial Y_j$ ($0 \le j \le m$). By minimality of $\deg P$, not every $Q_j(F, \dots, F^{(m)})$ decays faster than every exponential, so there exists $\Lambda_0 > 0$ such that at least one $Q_j(F, \dots, F^{(m)}) \neq O(e^{-\Lambda_0 t})$. Fix $N_0 \ge 4$ with $\frac{1}{2}(N_0 + 1)^\alpha > \Lambda_0$. By Lemma~\ref{lem:cauchy}, $Q_j(G_{N_0}, \dots, G_{N_0}^{(m)}) = Q_j(F, \dots, F^{(m)}) + O(e^{-\frac{1}{2}(N_0+1)^\alpha t})$, and by Lemma~\ref{lem:orthants}, each $Q_j(G_{N_0}, \dots, G_{N_0}^{(m)})$ is D-finite with real nonnegative exponents in $\FF_{N_0}$ and half-integer powers of $t$ (no $\log t$). Let $\nu_0 \in \FF_{N_0} \cap [0, \Lambda_0]$ be the smallest exponent appearing with nonzero coefficient across all $Q_j(G_{N_0}, \dots, G_{N_0}^{(m)})$, let $\rho_* \in \frac{1}{2}\Z$ be the largest power of $t$ multiplying $e^{-\nu_0 t}$, with coefficients $a_0, \dots, a_m \in \C$ not all zero, and form the nonzero polynomial $L_0(\lambda) \triangleq \sum_{j=0}^m a_j(-\lambda)^j$. Since every exponent of $G_{p-1} - G_{N_0}$ is at least $(N_0 + 1)^\alpha > \nu_0$, the leading transseries term at $\nu_0$ of $Q_j(G_{p-1}, \dots, G_{p-1}^{(m)})$ coincides with that of $Q_j(G_{N_0}, \dots, G_{N_0}^{(m)})$ for every $p > N_0$.
+
+By Lemmas~\ref{lem:separation} and~\ref{lem:escape}, choose a prime $p > \max(s, N_0, K_\alpha)$ (with $\lambda_p \notin \FF_{p-1}$) large enough that
+\[
+\lambda_p \ge p^\alpha > \max\bigl(\nu_0,\, \max\{|\lambda| : L_0(\lambda) = 0\}\bigr),
+\]
+and then fix $N > p$ with $\frac{1}{2}(N + 1)^\alpha > \nu_0 + \lambda_p$. Write $G_N = G_{p-1} + \Delta_p + R_p$ where $R_p = \sum_{k=p+1}^N \Delta_k$, and set $H_N \triangleq P(G_N, \dots, G_N^{(m)})$. By Lemma~\ref{lem:cauchy}, $H_N(t) = O(e^{-\frac{1}{2}(N+1)^\alpha t})$. Since $H_N$ is D-finite with real nonnegative exponents (Lemma~\ref{lem:orthants}), its exact Hukuhara--Turrittin transseries has coefficient $0$ at $e^{-(\nu_0 + \lambda_p)t} t^{\rho_* - \gamma_p}$. On the other hand, expanding $H_N = P(G_{p-1} + \Delta_p + R_p, \dots)$ by finite Taylor expansion around $(G_{p-1}, \dots, G_{p-1}^{(m)})$ gives four contributions:
+\begin{enumerate}[label=\textup{(\arabic*)}, leftmargin=2em]
+\item $P(G_{p-1}, \dots, G_{p-1}^{(m)})$ has all exponents in $\FF_{p-1}$; since $\nu_0 \in \FF_{N_0} \subset \FF_{p-1}$ and $\lambda_p \notin \FF_{p-1}$, we have $\nu_0 + \lambda_p \notin \FF_{p-1}$, so its contribution at $\nu_0 + \lambda_p$ is $0$.
+\item $\sum_{j=0}^m Q_j(G_{p-1}, \dots, G_{p-1}^{(m)}) R_p^{(j)}$ has every exponent at least $\nu_0 + \min_{p < k \le N}\lambda_k > \nu_0 + \lambda_p$ (Lemma~\ref{lem:separation}), so its contribution at $\nu_0 + \lambda_p$ is $0$.
+\item Every nonlinear term of order $\ge 2$ in $(\Delta_p + R_p)$ has every exponent at least $0 + 2\lambda_p > \nu_0 + \lambda_p$ (since all exponents of $G_{p-1}$ are nonnegative and $\lambda_p > \nu_0$), so its contribution is $0$.
+\item By Lemma~\ref{lem:rate-delta}, $\Delta_p^{(j)}$ has leading term $c_p (-\lambda_p)^j t^{-\gamma_p} e^{-\lambda_p t}$ ($c_p > 0$), so the linear term $\sum_{j=0}^m Q_j(G_{p-1}, \dots, G_{p-1}^{(m)}) \Delta_p^{(j)}$ contributes exactly $c_p L_0(\lambda_p) \neq 0$ at $e^{-(\nu_0 + \lambda_p)t} t^{\rho_* - \gamma_p}$.
+\end{enumerate}
+Summing gives $0 = c_p L_0(\lambda_p) \neq 0$, a contradiction.
+\end{proof}
+
+\section{Discrete and Continuous Piterbarg Constants: Proof of Theorem~\ref{thm:Piterbarg}}\label{sec:Piterbarg}
+
+\begin{proof}[Proof of Theorem~\ref{thm:Piterbarg}]
+\emph{Part~\textup{(i)}.} Set $t \triangleq \frac{1}{4}\delta^\alpha$, $P_n(t) \triangleq \EE[\max_{0 \le j \le n} e^{X_{\alpha, 1+b}(j\delta)}]$, and $\Delta_k^b(t) \triangleq P_k(t) - P_{k-1}(t)$. Under the scaling $\mathbf{Z}_k = \sqrt{2t}\,\mathbf{u}$, the event $E_k^b = \{u_k - (1+b)k^\alpha > \max_{0 \le j < k}(u_j - (1+b)j^\alpha)\}$ is independent of $t$, and for $\Re z > 0$,
+\[
+|\Delta_k^b(z)| \le 2\Bigl(1 + \Bigl(\frac{\Im z}{\Re z}\Bigr)^2\Bigr)^{k/4} e^{-4bk^\alpha \Re z}\,\bar{\Phi}\bigl((b-1)\sqrt{2\Re z}\,k^{\alpha/2}\bigr)
+\le 2\Bigl(1 + \Bigl(\frac{\Im z}{\Re z}\Bigr)^2\Bigr)^{k/4} e^{-c_b k^\alpha \Re z},
+\]
+where $c_b \triangleq 4b$ if $0 < b \le 1$ and $c_b \triangleq (1 + b)^2$ if $b \ge 1$. Applying Cauchy's formula on $|z - t| = \varepsilon t/\sqrt{k}$ gives $|(\cP_\alpha^{b,\delta} - P_N)^{(j)}(t)| = O_{N,j,\varepsilon}(e^{-(1-\varepsilon)c_b(N+1)^\alpha t})$ for all $j \ge 0$. By partitioning according to $\arg\max_{0 \le j \le n} X_{\alpha, 1+b}(j\delta)$ and tilting, $P_n(t)$ is a finite sum of $e^{-4b m^\alpha t}\Phi_n(\sqrt{2t}\,\tilde{\mathbf{a}}_m; \tilde{\boldsymbol{\Sigma}}_m)$, hence D-finite with all exponents in $\FF_n(b) \triangleq \Q(b, 1^\alpha, \dots, n^\alpha)$. For $\alpha \in \oointerval{0}{1}$:
+\begin{itemize}[leftmargin=2em]
+\item If $0 < b \le 1$, under the tilt by $e^{X_{\alpha, 1+b}(k\delta)}$ the mean of $X_{\alpha, 1+b}(k\delta) - X_{\alpha, 1+b}(j\delta)$ is $4t((k-j)^\alpha - b(k^\alpha - j^\alpha)) > 0$ for every $0 \le j < k$ (by subadditivity $k^\alpha - j^\alpha < (k-j)^\alpha$), so $\Delta_k^b(t) \sim c_k e^{-4b k^\alpha t}$ ($c_k = 1$ for $b < 1$, $c_k = \frac{1}{2}$ for $b = 1$) has exact leading rate $\lambda_k(b) = 4b\,k^\alpha$.
+\item If $b > 1$, the unconstrained minimizer under $u_k = \frac{1+b}{2}k^\alpha$ satisfies $u_j = \frac{1+b}{4}(k^\alpha + j^\alpha - (k-j)^\alpha) < \frac{1+b}{2} j^\alpha$ strictly for all $1 \le j < k$, so $\Delta_k^b(t)$ has exact leading rate $\lambda_k(b) = (1+b)^2 k^\alpha$.
+\end{itemize}
+In both regimes $\lambda_k(b) = c_b k^\alpha$ is strictly increasing in $k$. For rational $\alpha = r/s \in \oointerval{0}{1}\cap\Q$, adjoining a single real number $b$ to $\Q$ either preserves $[\Q(b, 1^\alpha, \dots, p^\alpha) : \Q(b, 1^\alpha, \dots, (p-1)^\alpha)] = s$ for all $p > s$ (if $b$ is transcendental) or ramifies at only finitely many primes (if $b$ is algebraic), so $c_b p^\alpha \notin \FF_{p-1}(b)$ for all sufficiently large primes $p$. For irrational $\alpha \in \oointerval{0}{1}$, $p^\alpha \notin \FF_{p-1}(b)$ holds for infinitely many primes outside an at most countable set $\mathcal{E}_{\mathrm{exc}}(b)$. The minimal-degree ADE contradiction of Section~\ref{subsec:H-complete} now applies verbatim.
+
+\medskip
+\noindent\emph{Part~\textup{(ii)}.} At $\alpha = 1$, $S_k \triangleq X_{1, 1+b}(k\delta) \sim \mathcal{N}(-(1+b)k\delta, 2k\delta)$ is a Gaussian random walk, and Spitzer's identity yields
+\[
+\log \cP_1^{b,\delta} = \sum_{k=1}^\infty \frac{1}{k}\,\EE\bigl[(e^{S_k} - 1)_+\bigr]
+= \sum_{k=1}^\infty \frac{1}{k}\Bigl(e^{-bk\delta}\,\bar{\Phi}\Bigl(\frac{b-1}{\sqrt{2}}\sqrt{k\delta}\Bigr) - \bar{\Phi}\Bigl(\frac{b+1}{\sqrt{2}}\sqrt{k\delta}\Bigr)\Bigr).
+\]
+At $b = 1$, $\bar{\Phi}(0) = \frac{1}{2}$, and differentiating term by term in $\delta > 0$ gives
+\[
+\frac{\dd}{\dd\delta}\log \cP_1^{1,\delta}
+= -\frac{1}{2}\sum_{k=1}^\infty e^{-k\delta} + \frac{1}{2\sqrt{\pi\delta}}\sum_{k=1}^\infty \frac{e^{-k\delta}}{\sqrt{k}}
+= -\frac{1}{2}\,\frac{e^{-\delta}}{1 - e^{-\delta}} + \frac{1}{2\sqrt{\pi\delta}}\,\Li_{1/2}\bigl(e^{-\delta}\bigr).
+\]
+Since $e^{-\delta}/(1 - e^{-\delta})$ and $\delta^{-1/2}$ belong to $\DA$, any ADE for $\delta \mapsto \cP_1^{1,\delta}$ on an open interval $I \subset \oointerval{0}{\infty}$ would force $\Li_{1/2} \in \DA$ on an open subinterval of $\oointerval{0}{1}$, contradicting Lemma~\ref{lem:li-half}.
+
+\medskip
+\noindent\emph{Part~\textup{(iii)}.} Fix $\delta > 0$ and $\alpha \in \ocinterval{0}{2}$. As $b \to +\infty$, set $x \triangleq b\delta^{\alpha/2}/\sqrt{2}$ and $c \triangleq \delta^{\alpha/2}/\sqrt{2}$. The $k = 1$ term of $\cP_\alpha^{b,\delta} - 1$ is
+\begin{align*}
+\EE\bigl[(e^{X_{\alpha,1+b}(\delta)} - 1)_+\bigr]
+&= e^{-2cx}\bar{\Phi}(x - c) - \bar{\Phi}(x + c) \\
+&\sim \frac{e^{-\frac{1}{2}(x+c)^2}}{\sqrt{2\pi}}\sum_{n=0}^\infty (-1)^n (2n-1)!!\Bigl(\frac{1}{(x-c)^{2n+1}} - \frac{1}{(x+c)^{2n+1}}\Bigr),
+\end{align*}
+whose asymptotic expansion in $b^{-1}$ has coefficients growing factorially like $(2n+1)!!$, whereas all terms $k \ge 2$ satisfy $\sum_{k=2}^\infty \EE[(e^{X_{\alpha,1+b}(k\delta)} - 1)_+] = O(e^{-\frac{(b+1)^2}{4} 2^\alpha \delta^\alpha}) \ll e^{-\frac{(b+1)^2}{4}\delta^\alpha}$. Multiplying $\cP_\alpha^{b,\delta} - 1$ by $e^{\frac{(b+1)^2}{4}\delta^\alpha} b^2$ therefore produces a factorially divergent asymptotic power series in $b^{-1}$, excluding $\Rans$ by Lemma~\ref{lem:rss}. The exact same argument applies as $\delta \to +\infty$ for any fixed $b > 1$.
+
+For the continuous Piterbarg constant, rescaling time by $t = (1 + b)^{-2/\alpha} u$ in \eqref{eq:def-Hd-P} yields
+\[
+\cP_\alpha^{b,\R} = \EE\bigl[e^{\theta M_\alpha}\bigr], \qquad \cP_\alpha^b = \EE\bigl[e^{\theta M_\alpha^+}\bigr], \qquad \theta \triangleq \frac{1}{1 + b} \in \oointerval{0}{1},
+\]
+where $M_\alpha = \sup_{u \in \R}(\sqrt{2}\,B_\alpha(u) - |u|^\alpha) \ge 0$ and $M_\alpha^+ = \sup_{u \ge 0}(\sqrt{2}\,B_\alpha(u) - u^\alpha) \ge 0$. Because $\cP_\alpha^{b,\R} < \infty$ for every $b > 0$ (equivalently every $\theta \in \oointerval{0}{1}$), the moment generating functions $\theta \mapsto \EE[e^{\theta M_\alpha}]$ and $\theta \mapsto \EE[e^{\theta M_\alpha^+}]$ are holomorphic on the entire open unit disk $|\theta| < 1$. On $\cointerval{b_0}{\infty}$, $\theta = (1+b)^{-1}$ ranges in the compact interval $\ocinterval{0}{(1+b_0)^{-1}} \subset \oointerval{-1}{1}$, so $b \mapsto \cP_\alpha^{b,\R}$ and $b \mapsto \cP_\alpha^b$ are restricted analytic in $1/b$, hence definable in $\Ran$.
+\end{proof}
+
+\section{Roughness Index \texorpdfstring{$\alpha$}{alpha} and Continuous Horizon \texorpdfstring{$T$}{T}: Proof of Theorem~\ref{thm:alpha-T}}\label{sec:alpha-T}
+
+\begin{proof}[Proof of Theorem~\ref{thm:alpha-T}\textup{(i)}]
+By \cite{PortierSmall2026} (and indeed already by \cite{Harper2017, BMNZ2018}), both $y(\alpha) = \cH_\alpha$ and $y(\alpha) = \cH_\alpha^\delta$ (for fixed $\delta > 0$) are strictly positive and satisfy
+\begin{equation}\label{eq:log-alpha-asymp}
+\log y(\alpha) = \frac{\log \alpha}{\alpha} + O\!\Bigl(\frac{1}{\alpha}\Bigr) \qquad \text{as } \alpha \downarrow 0.
+\end{equation}
+Non-D-finiteness on $\oointerval{0}{\alpha_0}$ follows immediately from Lemma~\ref{lem:ht-l2}.
+
+Suppose now that $y \in C^1(\oointerval{0}{\alpha_0})$ satisfies a nontrivial first-order ADE $P(\alpha, y, y') = 0$ with $P \in \C[X, Y_0, Y_1]\setminus\{0\}$. Put $w(\alpha) \triangleq y'(\alpha)/y(\alpha)$ and regroup $P(\alpha, y, y w) = \sum_{m=m_0}^M y^m Q_m(\alpha, w) = 0$, where $m_0$ is minimal such that $Q_{m_0}(\alpha, w) = \sum_{k=0}^{d_0} a_k(\alpha) w^k \not\equiv 0$ ($a_{d_0} \not\equiv 0$). Dividing by $y^{m_0}$ yields
+\begin{equation}\label{eq:ode1-w}
+Q_{m_0}\bigl(\alpha, w(\alpha)\bigr) = -\sum_{m=m_0+1}^M y(\alpha)^{m - m_0}\,Q_m\bigl(\alpha, w(\alpha)\bigr).
+\end{equation}
+Set $D \triangleq \max_m \deg_w Q_m$. Because $y(\alpha) \le \exp(-\frac{1}{2\alpha}\log\frac{1}{\alpha}) = o(\alpha^K)$ for every $K > 0$, there exist constants $C, C_0, C_1 > 0$ such that for all sufficiently small $\alpha \in \oointerval{0}{\alpha_1}$, every root $w \in \C$ of \eqref{eq:ode1-w} lies in one of two disjoint regimes:
+\begin{enumerate}[label=(\alph*), leftmargin=2em]
+\item \emph{Finite algebraic branches ($|w| < \alpha^{-C}$):} by Puiseux's theorem and Rouch\'e's theorem, $w$ lies in an $o(1)$-relative neighborhood of a root branch of $Q_{m_0}(\alpha, w) = 0$, so either $|w| \le 1$ (near a zero root) or $w = c_j \alpha^{r_j}(1 + o(1))$ for some $r_j \in \Q$ and $c_j \in \C\setminus\{0\}$; branches with distinct leading terms $c_j \alpha^{r_j}$ stay pairwise disjoint for $\alpha \in \oointerval{0}{\alpha_1}$.
+\item \emph{Escaping branches ($|w| \ge \alpha^{-C}$):} here $|Q_{m_0}(\alpha, w)| \ge \alpha^{C_0}|w|^{d_0}$ while the right-hand side of \eqref{eq:ode1-w} is bounded by $A\alpha^{-C_1} y(\alpha) |w|^D$. If $D \le d_0$, this is impossible for small $\alpha$. If $D > d_0$, it forces $|w| \ge c\,\alpha^{(C_0+C_1)/(D-d_0)} y(\alpha)^{-1/(D-d_0)} \ge \exp(\frac{\log(1/\alpha)}{2D\alpha})$.
+\end{enumerate}
+Since $w \colon \oointerval{0}{\alpha_1} \to \R$ is continuous, the intermediate value theorem confines $w(\alpha)$ to a single regime on all of $\oointerval{0}{\alpha_1}$:
+\begin{itemize}[leftmargin=2em]
+\item In regime~(b), $w$ is nonvanishing, hence has constant sign on $\oointerval{0}{\alpha_1}$. Integrating from $\alpha$ to $2\alpha$ yields $|\log y(2\alpha) - \log y(\alpha)| \ge \alpha \exp(\frac{\log(1/(2\alpha))}{4D\alpha}) \gg \alpha^{-1}\log(1/\alpha)$, contradicting \eqref{eq:log-alpha-asymp}.
+\item In regime~(a), integrating $|w(\alpha)| \le 1$ or $w(\alpha) = c_j \alpha^{r_j}(1 + o(1))$ ($r_j \in \Q$) from $\alpha$ to $\alpha_1$ yields $\log y(\alpha) = O(1)$ (if $r_j > -1$), $c_j \log\alpha + O(1)$ (if $r_j = -1$), or $\frac{c_j}{r_j+1}\alpha^{r_j+1}(1 + o(1))$ (if $r_j < -1$). None of these matches $\frac{\log\alpha}{\alpha} + O(\frac{1}{\alpha})$ (in particular, $r_j = -2$ gives $O(\alpha^{-1})$, whereas $r_j < -2$ grows faster than $\alpha^{-1}\log(1/\alpha)$).
+\end{itemize}
+This contradiction completes the proof of Theorem~\ref{thm:alpha-T}(i).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:alpha-T}\textup{(ii)}]
+At $\alpha = 2$, direct integration gives $\cH_2(T) = 1 + T/\sqrt{\pi}$ \cite{PortierLog2026}. At $\alpha = 1$, $\cH_1(T) = (T + 2)\Phi(\sqrt{T/2}) + \sqrt{2T/\pi}\,e^{-T/4}$ is D-finite (solving a third-order linear ODE), while
+\[
+\cH_1(T) - (T + 2) = -(T + 2)\bar{\Phi}\bigl(\sqrt{T/2}\bigr) + \sqrt{\frac{2T}{\pi}}\,e^{-T/4}
+\sim -\frac{2 e^{-T/4}}{\sqrt{\pi T}}\sum_{n=1}^\infty (-1)^{n-1}(2n-1)!!\,\frac{2n}{(T/2)^n}
+\]
+has a factorially divergent asymptotic series in $T^{-1}$, excluding $\Rans$ by Lemma~\ref{lem:rss}.
+
+Now let $\alpha \in \oointerval{0}{2}\setminus\Q$, and suppose $T \mapsto \cH_\alpha(T)$ is D-finite on $\oointerval{M}{\infty}$. Then the shifted difference
+\[
+g(T) \triangleq \cH_\alpha(T + 1) - \cH_\alpha(T) - \cH_\alpha
+\]
+is also D-finite on $\oointerval{M}{\infty}$. Put $A \triangleq \sup_{t \in [0, 1]} e^{X_\alpha(t)}$, $B_T \triangleq \sup_{t \in [1, T+1]} e^{X_\alpha(t)}$, and $B_\infty \triangleq \sup_{t \ge 1} e^{X_\alpha(t)}$. By the tilting identity of \cite[Lemma~3.3]{PortierSmall2026}, $\cH_\alpha(T+1) - \cH_\alpha(T) = \EE[(A - B_T)_+]$ and $\cH_\alpha = \EE[(A - B_\infty)_+]$, whence
+\[
+g(T) = \EE\bigl[(A - B_T)_+ - (A - B_\infty)_+\bigr] \ge 0.
+\]
+\emph{Upper bound.} Note that $0 \le (A - B_T)_+ - (A - B_\infty)_+ \le \min(A, \sup_{t \ge T+1} e^{X_\alpha(t)})$. Splitting on whether $\sup_{t \ge T+1} X_\alpha(t) \ge -\frac{1}{2} T^\alpha$ gives
+\[
+g(T) \le e^{-\frac{1}{2} T^\alpha} + \|A\|_{L^2}\,\PP\Bigl(\sup_{t \ge T+1} X_\alpha(t) \ge -\frac{1}{2} T^\alpha\Bigr)^{1/2}.
+\]
+Covering $\cointerval{T+1}{\infty}$ by unit intervals $[k, k+1]$ ($k \ge \lfloor T+1\rfloor$), on each $[k, k+1]$ the drift satisfies $t^\alpha - \frac{1}{2}T^\alpha \ge \frac{1}{2} k^\alpha$ while $\Var(\sqrt{2}\,B_\alpha(t)) \le 2(k+1)^\alpha$ and $\EE[\sup_{[k, k+1]}\sqrt{2}\,B_\alpha(t)] = O(k^{\alpha/2})$. Applying Borell--TIS on each $[k, k+1]$ and summing over $k \ge T + 1$ yields $g(T) \le C_1 e^{-c_1 T^\alpha}$ for constants $C_1, c_1 > 0$.
+
+\emph{Lower bound.} Since $A \ge e^{X_\alpha(0)} = 1$, on the event $E_T \triangleq \{\sup_{t \in [1, T+1]} X_\alpha(t) \le -\log 2,\, X_\alpha(2T) \ge 0\}$ we have $B_T \le \frac{1}{2}$ and $B_\infty \ge 1$, so $(A - B_T)_+ - (A - B_\infty)_+ \ge \frac{1}{2}$ and $g(T) \ge \frac{1}{2}\PP(E_T)$. Fix a smooth bump function $\phi \in C^\infty_c(\oointerval{1.1}{3})$ with $\phi(2) = 2^\alpha + 1$. Because $\phi$ is compactly supported away from $0$, it lies in the RKHS $\mathcal{H}(B_\alpha)$ of fractional Brownian motion with finite norm $c_\phi \triangleq \|\phi\|_{\mathcal{H}}^2 < \infty$ (the spectral density of $B_\alpha$ behaves like $|\omega|^{-(1+\alpha)}$ and $\hat{\phi}$ is Schwartz). Set $h_T(t) \triangleq \frac{1}{\sqrt{2}} T^\alpha \phi(t/T)$; by self-similarity, $\|h_T\|_{\mathcal{H}}^2 = \frac{1}{2} c_\phi T^\alpha$. For all large $T$, $h_T \equiv 0$ on $[0, T + 1]$, while $\sqrt{2}\,h_T(2T) - (2T)^\alpha = T^\alpha \ge 1$. Under the Cameron--Martin shift $B_\alpha \mapsto B_\alpha + h_T$,
+\[
+\PP(B_\alpha + h_T \in E_T) \ge \PP\Bigl(\sup_{t \ge 1} X_\alpha(t) \le -\log 2\Bigr) - \PP\bigl(\sqrt{2}\,B_\alpha(2T) < -T^\alpha\bigr) \ge \frac{p_0}{2} > 0
+\]
+for all large $T$, where $p_0 \triangleq \PP(\sup_{t \ge 1} X_\alpha(t) \le -\log 2) > 0$. Restricting to the event $F_T = \{\langle h_T, B_\alpha \rangle \le K \|h_T\|_{\mathcal{H}}\}$ with $K$ chosen so that $\PP(F_T^c) \le p_0/4$, the Cameron--Martin formula gives
+\[
+g(T) \ge \frac{1}{2}\EE\Bigl[e^{-\langle h_T, B_\alpha \rangle - \frac{1}{2}\|h_T\|_{\mathcal{H}}^2}\ind{\{B_\alpha + h_T \in E_T\}\cap F_T}\Bigr]
+\ge \frac{p_0}{8}\,\exp\Bigl(-K\sqrt{\tfrac{c_\phi}{2}}\,T^{\alpha/2} - \frac{c_\phi}{4}\,T^\alpha\Bigr) \ge e^{-C_2 T^\alpha}.
+\]
+Thus $c_1 T^\alpha \le -\log g(T) \le C_2 T^\alpha$ for all large $T$. Since $g$ is nonzero and D-finite, Lemma~\ref{lem:ht-l2} forces $\alpha \in \Q$, a contradiction.
+\end{proof}
+
+\section{Open Questions}\label{sec:open}
+
+Three natural questions remain open beyond the scope of the present methods:
+\begin{enumerate}[label=\textup{(\arabic*)}, leftmargin=2em]
+\item \emph{Higher-order ADEs and o-minimality in $\alpha$.} Theorem~\ref{thm:alpha-T}(i) is sharp with respect to the leading small-$\alpha$ asymptotic $\bigl(\frac{e^3}{2}\alpha\bigr)^{1/\alpha}$, which itself satisfies a second-order ADE and belongs to $\cE$ and $\Ranexp$. Determining whether $\alpha \mapsto \cH_\alpha$ belongs to $\DA(\oointerval{0}{2})$, $\cE(\oointerval{0}{2})$, or $\Ranexp$ requires information beyond the leading logarithmic asymptotic (such as analytic continuation in $\alpha \in \C$ or higher-order asymptotic series).
+\item \emph{Eliminating $\mathcal{E}_{\mathrm{exc}}$ in Theorem~\ref{thm:H-delta}(iii).} Removing the at most countable exceptional set $\mathcal{E}_{\mathrm{exc}}$ unconditionally for every irrational $\alpha \in \oointerval{0}{2}$ is tied to the open problem in transcendental number theory of whether $\Q(\{p^\alpha : p \text{ prime}\})$ can ever be finitely generated over $\Q$ when $\alpha \notin \Q$.
+\item \emph{Continuous-time rational indices.} Whether $T \mapsto \cH_\alpha(T)$ (for $\alpha \in \oointerval{0}{2}\cap\Q\setminus\{1\}$) or $b \mapsto \cP_\alpha^{b,\R}$ (for $\alpha \in \oointerval{0}{2}\setminus\{1\}$ on $\oointerval{0}{\infty}$) is D-finite or differentially algebraic remains open: unlike the discrete lattice $\delta\Z$, whose steps $1^\alpha, 2^\alpha, \dots$ generate infinitely many algebraically independent rates, continuous-time suprema exhibit only a single boundary scale.
+\end{enumerate}
+
+\section*{Declarations}
+
+\paragraph{Code and data availability.}
+The proofs use no numerical computation. The script \texttt{verification/verify\_and\_plot.py} that checks the analytical identities and generates Figure~\ref{fig:rkhs} is available at \url{https://github.com/AdrienPortier/pickands-nonexistence}.
+
+\paragraph{Funding.}
+This work received no external funding.
+
+\begin{thebibliography}{99}
+
+\bibitem{BisewskiJasnovidov2025}
+Bisewski, K. and Jasnovidov, G. (2025).
+On the speed of convergence of discrete Pickands constants to continuous ones.
+\emph{Journal of Applied Probability}, 62(1), 111--135.
+
+\bibitem{BMNZ2018}
+Borovkov, K., Mishura, Y., Novikov, A., and Zhitlukhin, M. (2018).
+New and refined bounds for expected maxima of fractional Brownian motion.
+\emph{Statistics \& Probability Letters}, 137, 142--147.
+
+\bibitem{DMM1994}
+van den Dries, L., Macintyre, A., and Marker, D. (1994).
+The elementary theory of restricted analytic fields with exponentiation.
+\emph{Annals of Mathematics} (2), 140, 183--205.
+
+\bibitem{DMM1997}
+van den Dries, L., Macintyre, A., and Marker, D. (1997).
+Logarithmic-exponential power series.
+\emph{Journal of the London Mathematical Society} (2), 56, 417--434.
+
+\bibitem{DriesSpeissegger1998}
+van den Dries, L. and Speissegger, P. (1998).
+The real field with convergent generalized power series.
+\emph{Transactions of the American Mathematical Society}, 350, 4377--4421.
+
+\bibitem{Harper2017}
+Harper, A.~J. (2017).
+Pickands' constant $H_\alpha$ does not equal $1/\Gamma(1/\alpha)$, for small $\alpha$.
+\emph{Bernoulli}, 23(1), 582--602.
+
+\bibitem{Pickands1969a}
+Pickands, J., III (1969a).
+Upcrossing probabilities for stationary Gaussian processes.
+\emph{Transactions of the American Mathematical Society}, 145, 51--73.
+
+\bibitem{Pickands1969b}
+Pickands, J., III (1969b).
+Asymptotic properties of the maximum in a stationary Gaussian process.
+\emph{Transactions of the American Mathematical Society}, 145, 75--86.
+
+\bibitem{Piterbarg1996}
+Piterbarg, V.~I. (1996).
+\emph{Asymptotic Methods in the Theory of Gaussian Processes and Fields}.
+Translations of Mathematical Monographs, Vol.~148, American Mathematical Society, Providence, RI.
+
+\bibitem{PortierIV2026}
+Portier, A. (2026a).
+Nonexistence of explicit formulas for the Black--Scholes implied volatility and for the median of the generalized inverse Gaussian distribution.
+Preprint.
+
+\bibitem{PortierSpread2026}
+Portier, A. (2026b).
+Nonexistence of closed-form formulas for lognormal scale mixtures: applications to Black--Scholes spread and basket options.
+Preprint.
+
+\bibitem{PortierStable2026}
+Portier, A. (2026c).
+Nonexistence of closed-form densities for stable distributions beyond the Gaussian, Cauchy, and L\'evy cases.
+Preprint.
+
+\bibitem{PortierLog2026}
+Portier, A. (2026d).
+Exact logarithmic asymptotics of Pickands and Piterbarg constants as $\alpha \uparrow 2$.
+Companion manuscript.
+
+\bibitem{PortierBounds2026}
+Portier, A. (2026e).
+Explicit non-asymptotic two-sided bounds for Pickands' constants via Gaussian comparison, parabolic Airy suprema, and Hunter--Worsley inequalities.
+Companion manuscript.
+
+\bibitem{PortierSmall2026}
+Portier, A. (2026f).
+Exact small-$\alpha$ asymptotics and freezing transitions for Pickands and Piterbarg constants.
+Companion manuscript.
+
+\bibitem{RSS2024}
+Rolin, J.-P., Servi, T., and Speissegger, P. (2024).
+Transasymptotic expansions of o-minimal germs.
+Preprint, \texttt{arXiv:2402.12073v2}.
+
+\bibitem{Rubel1989}
+Rubel, L.~A. (1989).
+A survey of transcendentally transcendental functions.
+\emph{American Mathematical Monthly}, 96, 777--788.
+
+\bibitem{Sibuya1990}
+Sibuya, Y. (1990).
+\emph{Linear Differential Equations in the Complex Domain: Problems of Analytic Continuation}.
+Translations of Mathematical Monographs, Vol.~82, American Mathematical Society, Providence, RI.
+
+\end{thebibliography}
+
+\end{document}
