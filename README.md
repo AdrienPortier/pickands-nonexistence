@@ -3,6 +3,7 @@
 **Adrien Portier**
 
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/pickands-nonexistence.pdf)
+[![Hexagon](https://img.shields.io/badge/Hexagon-2612.09844-4b2e83.svg)](https://hexagonmath.org/2612.09844v1)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
 Pickands and Piterbarg constants are the exact leading tail coefficients of high-level excursions for stationary and non-stationary Gaussian processes, discrete-time Gaussian monitoring, and Gaussian queues. Closed-form evaluations are known only in the Brownian ($`\alpha = 1`$) and quadratic ($`\alpha = 2`$) cases. The [manuscript](paper/pickands-nonexistence.pdf) proves nonexistence theorems for these constants across both differential-algebraic classes (D-finite functions, order-1 algebraic differential equations, the explicit special-function class $`\mathcal{E}`$, and all algebraic differential equations $`\mathcal{DA}`$) and o-minimal classes ($`\mathbb{R}_{\mathrm{an},\exp}`$ and $`\mathbb{R}_{\mathrm{an}^*,\exp}`$), showing in particular that discrete-time monitoring breaks all differential algebraicity even for standard Brownian motion ($`\alpha = 1`$) and for every rational Hurst index $`H = \alpha/2 \in (0, 1)\cap\mathbb{Q}`$.
@@ -80,6 +81,7 @@ latexmk -pdf pickands-nonexistence.tex
   title  = {Nonexistence of Closed-Form Formulas for {P}ickands and {P}iterbarg Constants},
   author = {Portier, Adrien},
   year   = {2026},
-  note   = {Preprint}
+  note   = {Preprint, Hexagon 2612.09844},
+  url    = {https://hexagonmath.org/2612.09844v1}
 }
 ```
