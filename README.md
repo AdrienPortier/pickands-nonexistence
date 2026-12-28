@@ -9,22 +9,31 @@ Pickands and Piterbarg constants are the exact leading tail coefficients of high
 
 ## Main results
 
-| Function | D-finite | Order-1 ADE | $`\mathcal{E}`$ & $`\mathcal{DA}`$ (any ADE) | $`\mathbb{R}_{\mathrm{an},\exp}`$ & $`\mathbb{R}_{\mathrm{an}^*,\exp}`$ | Reference |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| $`\delta \mapsto \mathcal{H}_2^\delta = \frac{1}{\delta}\operatorname{erf}(\frac{\delta}{2})`$ | Yes | Yes | Yes | No | Theorem&nbsp;1.3(i) |
-| $`\delta \mapsto \mathcal{H}_1^\delta`$ | No | No | No (every open $`I`$) | No | Theorem&nbsp;1.3(ii) |
-| $`\delta \mapsto \mathcal{H}_\alpha^\delta`$, $`\alpha \in\left]0,2\right[\cap\mathbb{Q}\setminus\{1\}`$ | No | No | No | No | Theorem&nbsp;1.3(iii) |
-| $`\delta \mapsto \mathcal{H}_\alpha^\delta`$, $`\alpha \in\left]0,2\right[\setminus\mathbb{Q}`$ | No (all $`\alpha`$) | No $`(\alpha\notin\mathcal{E}_{\mathrm{exc}})`$ | No $`(\alpha\notin\mathcal{E}_{\mathrm{exc}})`$ | No (all $`\alpha`$) | Theorem&nbsp;1.3(iii)–(iv) |
-| $`\delta \mapsto \mathcal{P}_1^{b,\delta}`$ (all $`b \gt 0`$) | No | No | No (every open $`I`$) | No | Theorem&nbsp;1.4(ii) |
-| $`\delta \mapsto \mathcal{P}_\alpha^{b,\delta}`$ ($`\alpha \in\left]0,1\right[\cap\mathbb{Q}`$, all $`b \gt 0`$) | No | No | No | No ($`b \gt 1`$) | Theorem&nbsp;1.4(i)–(iii) |
-| $`b \mapsto \mathcal{P}_\alpha^{b,\delta}`$ ($`\delta \gt 0`$, all $`\alpha \in\left]0,2\right]`$) | Open | Open | Open | No | Theorem&nbsp;1.4(iii) |
-| $`b \mapsto \mathcal{P}_\alpha^{b,\mathbb{R}},\, \mathcal{P}_\alpha^b`$ (continuous) | $`\alpha=1,2`$: Yes | $`\alpha=1,2`$: Yes | $`\alpha=1,2`$: Yes | Yes on $`[b_0,\infty[`$ | Theorem&nbsp;1.4(iii) |
-| $`\alpha \mapsto \mathcal{H}_\alpha,\, \mathcal{H}_\alpha^\delta`$ on $`]0,\alpha_0[`$ | No | No | Open $`(\text{order}\ge2)`$ | Open | Theorem&nbsp;1.5(i) |
-| $`T \mapsto \mathcal{H}_\alpha(T)`$ ($`\alpha = 2`$ / $`\alpha = 1`$ / $`\alpha \notin \mathbb{Q}`$) | Yes / Yes / No | Yes / Open / Open | Yes / Yes / Open | Yes / No / Open | Theorem&nbsp;1.5(ii) |
+| Function | Index | D&#8209;finite | ADE, order&nbsp;1 | ADE, any order | O&#8209;minimal | Theorem |
+| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
+| $`\delta\mapsto\mathcal{H}_\alpha^\delta`$ | $`\alpha=2`$ | Yes | Yes | Yes | No | 1.3(i) |
+| $`\delta\mapsto\mathcal{H}_\alpha^\delta`$ | $`\alpha=1`$ | No | No | No | No | 1.3(ii) |
+| $`\delta\mapsto\mathcal{H}_\alpha^\delta`$ | $`\alpha\in\mathbb{Q}`$, $`\alpha\ne1,2`$ | No | No | No | No | 1.3(iii) |
+| $`\delta\mapsto\mathcal{H}_\alpha^\delta`$ | $`\alpha\notin\mathbb{Q}`$ | No | No <sup>a</sup> | No <sup>a</sup> | No | 1.3(iii),&nbsp;(iv) |
+| $`\delta\mapsto\mathcal{P}_\alpha^{b,\delta}`$ | $`\alpha=1`$ | No | No | No | No | 1.4(ii) |
+| $`\delta\mapsto\mathcal{P}_\alpha^{b,\delta}`$ | $`\alpha\in\mathbb{Q}`$, $`\alpha\lt1`$ | No | No | No | No <sup>b</sup> | 1.4(i),&nbsp;(iii) |
+| $`b\mapsto\mathcal{P}_\alpha^{b,\delta}`$ | all | Open | Open | Open | No | 1.4(iii) |
+| $`b\mapsto\mathcal{P}_\alpha^{b,\mathbb{R}}`$, $`\mathcal{P}_\alpha^b`$ | $`\alpha=1,2`$ | Yes | Yes | Yes | Yes <sup>c</sup> | 1.4(iii) |
+| $`b\mapsto\mathcal{P}_\alpha^{b,\mathbb{R}}`$, $`\mathcal{P}_\alpha^b`$ | other | Open | Open | Open | Yes <sup>c</sup> | 1.4(iii) |
+| $`T\mapsto\mathcal{H}_\alpha(T)`$ | $`\alpha=2`$ | Yes | Yes | Yes | Yes | 1.5(ii) |
+| $`T\mapsto\mathcal{H}_\alpha(T)`$ | $`\alpha=1`$ | Yes | Open | Yes | No | 1.5(ii) |
+| $`T\mapsto\mathcal{H}_\alpha(T)`$ | $`\alpha\notin\mathbb{Q}`$ | No | Open | Open | Open | 1.5(ii) |
+| $`\alpha\mapsto\mathcal{H}_\alpha`$, $`\mathcal{H}_\alpha^\delta`$ | near 0 | No | No | Open | Open | 1.5(i) |
+
+An entry tells whether the function belongs to the class. ADE: solution of an algebraic differential equation of order 1, or of any order (class $`\mathcal{DA}`$, which contains the class $`\mathcal{E}`$ of explicit special functions). O-minimal: definable in $`\mathbb{R}_{\mathrm{an},\exp}`$ or in $`\mathbb{R}_{\mathrm{an}^*,\exp}`$. “No” is proved on every half-line $`]M,\infty[`$, and near 0 for the last row. The results for $`\mathcal{P}`$ hold for every $`b\gt0`$, and those for $`b\mapsto\mathcal{P}_\alpha^{b,\delta}`$ for every $`\delta\gt0`$, except as follows.
+
+- <sup>a</sup> For $`\alpha`$ outside the exceptional set $`\mathcal{E}_{\mathrm{exc}}`$ of the theorem.
+- <sup>b</sup> For $`b\gt1`$.
+- <sup>c</sup> On a half-line $`[b_0,\infty[`$.
 
 ![Classes of closed-form functions: known functions on the left, results of this paper on the right](assets/function-classes.png)
 
-> Figure 1 of the manuscript. The two families of classes of closed-form functions (Definitions 1.1–1.2): differential-algebraic classes ($`\text{D-finite} \subset \mathcal{E} \subset \mathcal{DA}`$) and o-minimal structures ($`\mathbb{R}_{\mathrm{an}} \subset \mathbb{R}_{\mathrm{an},\exp} \subset \mathbb{R}_{\mathrm{an}^*,\exp}`$), showing known functions on the left and all proved results and open questions of this paper on the right.
+> Figure 1 of the manuscript. The two families of classes of closed-form functions (Definitions 1.1–1.2): differential-algebraic classes (D-finite functions, $`\mathcal{E}`$, and $`\mathcal{DA}`$, each contained in the next) and o-minimal structures ($`\mathbb{R}_{\mathrm{an}} \subset \mathbb{R}_{\mathrm{an},\exp} \subset \mathbb{R}_{\mathrm{an}^*,\exp}`$), showing known functions on the left and all proved results and open questions of this paper on the right.
 
 ![Classification across all roughness indices alpha and constant families](assets/regime-map.png)
 
