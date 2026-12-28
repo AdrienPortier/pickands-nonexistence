@@ -70,7 +70,7 @@ latexmk -pdf pickands-nonexistence.tex
 - [spread-basket-options-nonexistence](https://github.com/AdrienPortier/spread-basket-options-nonexistence): nonexistence of closed-form formulas for spread and basket options ([Hexagon](https://hexagonmath.org/2612.08918v1)).
 - [stable-densities-definability](https://github.com/AdrienPortier/stable-densities-definability): nonexistence of closed-form densities for stable distributions ([Hexagon](https://hexagonmath.org/2612.09826v1)).
 - [pickands-logarithmic-asymptotics](https://github.com/AdrienPortier/pickands-logarithmic-asymptotics): exact logarithmic asymptotics as $`\alpha \uparrow 2`$ ([Hexagon](https://hexagonmath.org/2612.09830v1)).
-- [pickands-explicit-bounds](https://github.com/AdrienPortier/pickands-explicit-bounds): certified non-asymptotic two-sided bounds on $`\mathcal{H}_\alpha`$ and computer-assisted disproof of $`\mathcal{H}_\alpha = 1/\Gamma(1/\alpha)`$ on $`[1.76, 2)`$.
+- [pickands-explicit-bounds](https://github.com/AdrienPortier/pickands-explicit-bounds): certified non-asymptotic two-sided bounds on $`\mathcal{H}_\alpha`$ and computer-assisted disproof of $`\mathcal{H}_\alpha = 1/\Gamma(1/\alpha)`$ on $`[1.76, 2)`$ ([Hexagon](https://hexagonmath.org/2612.09837v1)).
 - [pickands-small-alpha-asymptotics](https://github.com/AdrienPortier/pickands-small-alpha-asymptotics): exact rough-limit asymptotics and freezing transitions as $`\alpha \downarrow 0`$.
 
 ## Citation
