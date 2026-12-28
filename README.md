@@ -66,8 +66,8 @@ latexmk -pdf pickands-nonexistence.tex
 
 ## Companion repositories
 
-- [implied-volatility-gig-nonexistence](https://github.com/AdrienPortier/implied-volatility-gig-nonexistence): nonexistence of explicit formulas for the Black–Scholes implied volatility and generalized inverse Gaussian quantiles ([Hexagon](https://hexagonmath.org/2612.08905v1), [alphaXiv](https://www.alphaxiv.org/abs/2612.implied-volatility-generalized-inverse-gaussian-quantiles)).
-- [spread-basket-options-nonexistence](https://github.com/AdrienPortier/spread-basket-options-nonexistence): nonexistence of closed-form formulas for spread and basket options ([Hexagon](https://hexagonmath.org/2612.08918v1), [alphaXiv](https://www.alphaxiv.org/abs/2612.lognormal-mixtures-spread-basket-options)).
+- [implied-volatility-gig-nonexistence](https://github.com/AdrienPortier/implied-volatility-gig-nonexistence): nonexistence of explicit formulas for the Black–Scholes implied volatility and generalized inverse Gaussian quantiles ([Hexagon](https://hexagonmath.org/2612.08905v1)).
+- [spread-basket-options-nonexistence](https://github.com/AdrienPortier/spread-basket-options-nonexistence): nonexistence of closed-form formulas for spread and basket options ([Hexagon](https://hexagonmath.org/2612.08918v1)).
 - [stable-densities-definability](https://github.com/AdrienPortier/stable-densities-definability): nonexistence of closed-form densities for stable distributions.
 - [pickands-logarithmic-asymptotics](https://github.com/AdrienPortier/pickands-logarithmic-asymptotics): exact logarithmic asymptotics as $`\alpha \uparrow 2`$.
 - [pickands-explicit-bounds](https://github.com/AdrienPortier/pickands-explicit-bounds): certified non-asymptotic two-sided bounds on $`\mathcal{H}_\alpha`$ and computer-assisted disproof of $`\mathcal{H}_\alpha = 1/\Gamma(1/\alpha)`$ on $`[1.76, 2)`$.
