@@ -15,9 +15,9 @@ Pickands and Piterbarg constants are the exact leading tail coefficients of high
 | $`\delta \mapsto \mathcal{H}_1^\delta`$ | No | No | No (every open $`I`$) | No | Theorem 1.3(ii) |
 | $`\delta \mapsto \mathcal{H}_\alpha^\delta`$, $`\alpha \in ]0,2[\cap\mathbb{Q}\setminus\{1\}`$ | No | No | No | No | Theorem 1.3(iii) |
 | $`\delta \mapsto \mathcal{H}_\alpha^\delta`$, $`\alpha \in ]0,2[\setminus\mathbb{Q}`$ | No (all $`\alpha`$) | No ($`\alpha \notin \mathcal{E}_{\mathrm{exc}}`$) | No ($`\alpha \notin \mathcal{E}_{\mathrm{exc}}`$) | No (all $`\alpha`$) | Theorem 1.3(iii)–(iv) |
-| $`\delta \mapsto \mathcal{P}_1^{b,\delta}`$ (all $`b > 0`$) | No | No | No (every open $`I`$) | No | Theorem 1.4(ii) |
-| $`\delta \mapsto \mathcal{P}_\alpha^{b,\delta}`$ ($`\alpha \in ]0,1[\cap\mathbb{Q}`$, all $`b > 0`$) | No | No | No | No ($`b > 1`$) | Theorem 1.4(i)–(iii) |
-| $`b \mapsto \mathcal{P}_\alpha^{b,\delta}`$ ($`\delta > 0`$, all $`\alpha \in ]0,2]`$) | Open | Open | Open | No | Theorem 1.4(iii) |
+| $`\delta \mapsto \mathcal{P}_1^{b,\delta}`$ (all $`b \gt 0`$) | No | No | No (every open $`I`$) | No | Theorem 1.4(ii) |
+| $`\delta \mapsto \mathcal{P}_\alpha^{b,\delta}`$ ($`\alpha \in ]0,1[\cap\mathbb{Q}`$, all $`b \gt 0`$) | No | No | No | No ($`b \gt 1`$) | Theorem 1.4(i)–(iii) |
+| $`b \mapsto \mathcal{P}_\alpha^{b,\delta}`$ ($`\delta \gt 0`$, all $`\alpha \in ]0,2]`$) | Open | Open | Open | No | Theorem 1.4(iii) |
 | $`b \mapsto \mathcal{P}_\alpha^{b,\mathbb{R}},\, \mathcal{P}_\alpha^b`$ (continuous) | $`\alpha=1,2`$: Yes | $`\alpha=1,2`$: Yes | $`\alpha=1,2`$: Yes | Yes on $`[b_0,\infty[`$ | Theorem 1.4(iii) |
 | $`\alpha \mapsto \mathcal{H}_\alpha,\, \mathcal{H}_\alpha^\delta`$ on $`]0,\alpha_0[`$ | No | No | Open (order $`\ge 2`$) | Open | Theorem 1.5(i) |
 | $`T \mapsto \mathcal{H}_\alpha(T)`$ ($`\alpha = 2`$ / $`\alpha = 1`$ / $`\alpha \notin \mathbb{Q}`$) | Yes / Yes / No | Yes / Open / Open | Yes / Yes / Open | Yes / No / Open | Theorem 1.5(ii) |
