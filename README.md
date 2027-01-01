@@ -1,14 +1,16 @@
 # Nonexistence of Closed-Form Formulas for Pickands and Piterbarg Constants
 
-**Adrien Portier**
+**Adrien Portier** · Master's student in Actuarial Science, UCLouvain, Belgium
 
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/pickands-nonexistence.pdf)
-[![Hexagon](https://img.shields.io/badge/Hexagon-2612.09844-4b2e83.svg)](https://hexagonmath.org/2612.09844v1)
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![Hexagon](https://img.shields.io/badge/Hexagon-2612.09844v1-0d7a72.svg)](https://hexagonmath.org/2612.09844v1)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0008--5975--0419-A6CE39.svg)](https://orcid.org/0009-0008-5975-0419)
+[![Code license: Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-blue.svg)](LICENSE)
+[![Paper license: CC BY 4.0](https://img.shields.io/badge/Paper_license-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
 Pickands and Piterbarg constants are the exact leading tail coefficients of high-level excursions for stationary and non-stationary Gaussian processes, discrete-time Gaussian monitoring, and Gaussian queues. Closed-form evaluations are known only in the Brownian ($`\alpha = 1`$) and quadratic ($`\alpha = 2`$) cases. The [manuscript](paper/pickands-nonexistence.pdf) proves nonexistence theorems for these constants across both differential-algebraic classes (D-finite functions, order-1 algebraic differential equations, the explicit special-function class $`\mathcal{E}`$, and all algebraic differential equations $`\mathcal{DA}`$) and o-minimal classes ($`\mathbb{R}_{\mathrm{an},\exp}`$ and $`\mathbb{R}_{\mathrm{an}^*,\exp}`$), showing in particular that discrete-time monitoring breaks all differential algebraicity even for standard Brownian motion ($`\alpha = 1`$) and for every rational Hurst index $`H = \alpha/2 \in (0, 1)\cap\mathbb{Q}`$.
 
-## Main results
+## Results
 
 | Function | Index | D&#8209;finite | ADE, order&nbsp;1 | ADE, any order | O&#8209;minimal | Theorem |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
@@ -46,7 +48,7 @@ An entry tells whether the function belongs to the class. ADE: solution of an al
 
 > Figure 2 of the manuscript. Decay rates $`L_k(\alpha) = \lambda_k(\alpha)/k^\alpha`$ with their limits $`L_\infty(\alpha)`$, and the bound proved in Lemma 3.4.
 
-## Reproduce the verification checks and figures
+## Reproduce the results
 
 ```sh
 cd verification
@@ -58,14 +60,14 @@ python verify_and_plot.py
 
 The proofs do not depend on any numerical computation.
 
-## Build the manuscript
+## Build the paper
 
 ```sh
 cd paper
 latexmk -pdf pickands-nonexistence.tex
 ```
 
-## Companion repositories
+## Related papers
 
 - [implied-volatility-gig-nonexistence](https://github.com/AdrienPortier/implied-volatility-gig-nonexistence): nonexistence of explicit formulas for the Black–Scholes implied volatility and generalized inverse Gaussian quantiles ([Hexagon](https://hexagonmath.org/2612.08905v1)).
 - [spread-basket-options-nonexistence](https://github.com/AdrienPortier/spread-basket-options-nonexistence): nonexistence of closed-form formulas for spread and basket options ([Hexagon](https://hexagonmath.org/2612.08918v1)).
@@ -74,6 +76,10 @@ latexmk -pdf pickands-nonexistence.tex
 - [pickands-explicit-bounds](https://github.com/AdrienPortier/pickands-explicit-bounds): certified non-asymptotic two-sided bounds on $`\mathcal{H}_\alpha`$ and computer-assisted disproof of $`\mathcal{H}_\alpha = 1/\Gamma(1/\alpha)`$ on $`[1.76, 2)`$ ([Hexagon](https://hexagonmath.org/2612.09837v1)).
 - [pickands-small-alpha-asymptotics](https://github.com/AdrienPortier/pickands-small-alpha-asymptotics): exact rough-limit asymptotics and freezing transitions as $`\alpha \downarrow 0`$ ([Hexagon](https://hexagonmath.org/2612.09840v1)).
 
+## Use of AI
+
+This paper was written with extensive help from Claude Opus (Anthropic), an AI tool. It assisted with the proofs, the programs and the text. The author directed the work and is responsible for its content. The author has checked and understood some parts of the paper, but not all of them. The paper has not been peer reviewed, and corrections are welcome as issues in this repository.
+
 ## Citation
 
 ```bibtex
@@ -81,7 +87,11 @@ latexmk -pdf pickands-nonexistence.tex
   title  = {Nonexistence of Closed-Form Formulas for {P}ickands and {P}iterbarg Constants},
   author = {Portier, Adrien},
   year   = {2026},
-  note   = {Preprint, Hexagon 2612.09844},
+  note   = {Preprint, Hexagon 2612.09844v1},
   url    = {https://hexagonmath.org/2612.09844v1}
 }
 ```
+
+## License
+
+The paper is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the code under the [Apache License 2.0](LICENSE).
